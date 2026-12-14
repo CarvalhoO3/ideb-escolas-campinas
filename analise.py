@@ -25,6 +25,7 @@ from pathlib import Path
 from string import Template
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -55,6 +56,8 @@ VAZIOS = {"-", "ND", "ND*", "--", ""}
 # ---------- formatação no padrão brasileiro ----------
 
 def br(valor, casas=1):
+    if round(valor, casas) == 0:
+        valor = 0.0  # evita "-0,00"
     texto = f"{valor:,.{casas}f}"
     return texto.replace(",", "_").replace(".", ",").replace("_", ".")
 
@@ -251,7 +254,7 @@ def rodar_consultas(con):
         df = pd.read_sql_query(arquivo.read_text(encoding="utf-8"), con)
         df.to_csv(RESULTADOS / f"{arquivo.stem}.csv", index=False, encoding="utf-8-sig")
         resultados[arquivo.stem] = df
-        if arquivo.stem not in ("01_serie_historica", "07_escolas"):
+        if arquivo.stem not in ("01_serie_historica", "07_escolas", "10_decomposicao_por_escola"):
             print(f"\n{arquivo.name}\n{df.to_string(index=False)}")
     return resultados
 
@@ -342,20 +345,86 @@ def estatistica(r):
     r["08_estatistica"], r["09_estadual_x_municipal"] = est_df, redes_df
 
 
+def media_pareada(x):
+    """Média de uma variação medida na mesma escola (2025 menos 2019), com intervalo
+    de 95% por bootstrap e valor-p por troca de sinal: se a variação média fosse zero,
+    cada escola teria a mesma chance de ter subido ou caído o tanto que mudou."""
+    x = np.asarray(x, float)
+    media = x.mean()
+    boot = SORTEIO.choice(x, size=(REPETICOES, len(x))).mean(axis=1)
+    sinais = SORTEIO.choice([-1.0, 1.0], size=(REPETICOES, len(x)))
+    nula = (sinais * x).mean(axis=1)
+    p = (np.sum(np.abs(nula) >= abs(media)) + 1) / (REPETICOES + 1)
+    return media, np.percentile(boot, 2.5), np.percentile(boot, 97.5), p
+
+
+def nota_ou_aprovacao(r):
+    """A pergunta principal: de 2019 a 2025, a escola pública média de Campinas
+    perdeu IDEB pela nota ou pela aprovação? Usa a decomposição por escola da
+    consulta 10 (cada escola comparada com ela mesma). Também compara a parte da
+    nota entre escolas estaduais e municipais: como é variação dentro da escola,
+    o que é fixo de cada escola (bairro, prédio, público) sai da conta."""
+    dec = r["10_decomposicao_por_escola"]
+    linhas, redes = [], []
+    for etapa in ETAPAS:
+        for rede in ("Todas", "Estadual", "Municipal"):
+            d = dec[dec["etapa"] == etapa]
+            if rede != "Todas":
+                d = d[d["rede"] == rede]
+            if len(d) < 10:
+                continue
+            nota = media_pareada(d["parte_nota"])
+            apr = media_pareada(d["parte_aprovacao"])
+            dif = media_pareada(d["parte_nota"] - d["parte_aprovacao"])
+            linhas.append({
+                "etapa": etapa, "rede": rede, "escolas": len(d),
+                "media_variacao_ideb": round(d["variacao_ideb"].mean(), 3),
+                "media_parte_nota": round(nota[0], 3), "ic95_parte_nota": f"{nota[1]:.3f} a {nota[2]:.3f}",
+                "p_parte_nota": round(nota[3], 4),
+                "media_parte_aprovacao": round(apr[0], 3), "ic95_parte_aprovacao": f"{apr[1]:.3f} a {apr[2]:.3f}",
+                "p_parte_aprovacao": round(apr[3], 4),
+                "nota_menos_aprovacao": round(dif[0], 3), "ic95_nota_menos_aprovacao": f"{dif[1]:.3f} a {dif[2]:.3f}",
+                "p_nota_menos_aprovacao": round(dif[3], 4),
+                "pct_escolas_nota_caiu": round(100 * (d["parte_nota"] < 0).mean(), 1),
+                "escolas_nota_caiu": int((d["parte_nota"] < 0).sum()),
+            })
+        d = dec[dec["etapa"] == etapa]
+        mun = d.loc[d["rede"] == "Municipal", "parte_nota"]
+        est = d.loc[d["rede"] == "Estadual", "parte_nota"]
+        if len(mun) >= 10 and len(est) >= 10:
+            dif = diferenca_medias(mun, est)
+            redes.append({
+                "etapa": etapa, "escolas_municipais": len(mun), "escolas_estaduais": len(est),
+                "parte_nota_municipal": round(mun.mean(), 3), "parte_nota_estadual": round(est.mean(), 3),
+                "diferenca": round(dif[0], 3), "ic95": f"{dif[1]:.3f} a {dif[2]:.3f}",
+                "p_permutacao": round(dif[3], 4),
+            })
+    df, redes_df = pd.DataFrame(linhas), pd.DataFrame(redes)
+    df.to_csv(RESULTADOS / "11_nota_ou_aprovacao.csv", index=False, encoding="utf-8-sig")
+    redes_df.to_csv(RESULTADOS / "12_trajetoria_por_rede.csv", index=False, encoding="utf-8-sig")
+    print(f"\n11_nota_ou_aprovacao (Python)\n{df.to_string(index=False)}")
+    print(f"\n12_trajetoria_por_rede (Python)\n{redes_df.to_string(index=False)}")
+    r["11_nota_ou_aprovacao"], r["12_trajetoria_por_rede"] = df, redes_df
+
+
 # ---------- 3. gráficos ----------
 
-COBALTO = "#2B45D8"
-TERRACOTA = "#C2541B"
-VERDE = "#1E8A6E"
-LILAS = "#8A6BBE"
-TINTA = "#18202D"
-GRAFITE = "#475163"
-CINZA = "#9AA2AE"
-LOCAIS = {"Campinas": (COBALTO, "-", 2.6), "Estado de SP": (TERRACOTA, "--", 1.8),
-          "Brasil": (VERDE, ":", 1.8)}
+# paleta do projeto: verde de lousa para Campinas, caneta vermelha para queda e
+# rede municipal, violeta para o estado, ocre para o Brasil e para a aprovação
+LOUSA = "#1F6B52"
+CANETA = "#C0392B"
+VIOLETA = "#7A4FA3"
+OCRE = "#B66A12"
+APROVACAO = "#D69A2D"
+TINTA = "#172A45"
+GRAFITE = "#4B5870"
+CINZA = "#98A29C"
+FAIXA = "#F1ECE1"
+LOCAIS = {"Campinas": (LOUSA, "-", 2.6), "Estado de SP": (VIOLETA, "--", 1.8),
+          "Brasil": (OCRE, ":", 1.8)}
 NOME_CURTO = {"AI": "Anos iniciais", "AF": "Anos finais", "EM": "Ensino médio"}
 # etapas: tons de tinta + traço diferente + rótulo no fim da linha (as cores ficam para os locais)
-ESTILO_ETAPA = {"AI": ("#18202D", "-"), "AF": ("#475163", "--"), "EM": ("#7D8696", ":")}
+ESTILO_ETAPA = {"AI": (TINTA, "-"), "AF": (GRAFITE, "--"), "EM": ("#7E8983", ":")}
 
 
 def rotulos_finais(ax, itens, folga=0.16):
@@ -371,7 +440,7 @@ def rotulos_finais(ax, itens, folga=0.16):
 
 plt.rcParams.update({
     "font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
-    "axes.edgecolor": "#b0b8c1", "axes.titlesize": 12.5, "axes.titleweight": "bold",
+    "axes.edgecolor": "#B9BFB6", "axes.titlesize": 12.5, "axes.titleweight": "bold",
     "axes.titlelocation": "left", "axes.titlepad": 10, "text.color": TINTA,
     "axes.labelcolor": GRAFITE, "xtick.color": GRAFITE, "ytick.color": GRAFITE,
 })
@@ -404,13 +473,13 @@ def grafico_serie(serie):
         meta = df[(df["etapa"] == etapa) & (df["local"] == "Campinas")].dropna(subset=["meta"])
         ax.scatter(meta["ano"], meta["meta"], marker="_", s=160, color=TINTA, linewidths=2,
                    label="meta de Campinas", zorder=5)
-        ax.axvspan(2020, 2022, color="#ECEEE9", zorder=0)
+        ax.axvspan(2020, 2022, color=FAIXA, zorder=0)
         ax.text(2021, 2.65, "pandemia", ha="center", fontsize=8.5, color=GRAFITE)
         ax.set_title(ETAPAS[etapa])
         ax.set_xticks([2005, 2009, 2013, 2017, 2021, 2025])
         ax.set_xlim(2004, 2030.5)
         ax.set_ylim(2.5, 7.3)
-        ax.grid(axis="y", color="#e6e9ed")
+        ax.grid(axis="y", color="#E7E3D8")
         ax.set_axisbelow(True)
     eixos[0].set_ylabel("IDEB (0 a 10)")
     eixos[0].legend(loc="upper left", fontsize=9, frameon=False)
@@ -434,7 +503,7 @@ def grafico_meta(meta_ed, meta_final):
     ax1.set_ylim(0, 100)
     ax1.set_xticks(range(2009, 2022, 2))
     ax1.set_ylabel("% das escolas com meta no ano")
-    ax1.grid(axis="y", color="#e6e9ed")
+    ax1.grid(axis="y", color="#E7E3D8")
     ax1.set_axisbelow(True)
     ax1.legend(frameon=False, fontsize=9.5, loc="lower left")
     ax1.set_title("Escolas públicas que bateram a própria meta, por edição")
@@ -444,7 +513,7 @@ def grafico_meta(meta_ed, meta_final):
     ordem = {"AI": 0, "AF": 1, "EM": 2}
     d = d.assign(rotulo=rotulos, o=d["etapa"].map(ordem)).sort_values(["o", "rede"])
     y = range(len(d))
-    ax2.barh(y, d["pct_chegou"], color=COBALTO, height=0.62)
+    ax2.barh(y, d["pct_chegou"], color=LOUSA, height=0.62)
     for yy, (v, n) in enumerate(zip(d["pct_chegou"], d["escolas"])):
         ax2.text(v + 1.5, yy, f"{br(v)}%  ({n} escolas)", va="center", fontsize=9.5)
     ax2.set_yticks(list(y))
@@ -469,7 +538,7 @@ def grafico_decomposicao(dec):
         for yy, (apr, flu, tot) in enumerate(zip(g["parte_aprendizado"], g["parte_fluxo"], g["variacao_ideb"])):
             # barras empilhadas a partir do zero: positivas para a direita, negativas para a esquerda
             pos, neg = 0, 0
-            for valor, cor, nome in ((apr, COBALTO, "aprendizado (nota SAEB)"), (flu, LILAS, "fluxo (aprovação)")):
+            for valor, cor, nome in ((apr, LOUSA, "aprendizado (nota SAEB)"), (flu, APROVACAO, "fluxo (aprovação)")):
                 inicio = pos if valor >= 0 else neg
                 ax.barh(yy, valor, left=inicio, color=cor, height=0.58,
                         label=nome if (etapa == "AI" and yy == 0) else None, edgecolor="white", linewidth=1)
@@ -485,7 +554,7 @@ def grafico_decomposicao(dec):
         ax.invert_yaxis()
         ax.tick_params(axis="y", length=0)
         ax.set_xlim(-0.35, 0.6)
-        ax.grid(axis="x", color="#e6e9ed")
+        ax.grid(axis="x", color="#E7E3D8")
         ax.set_axisbelow(True)
         ax.set_title(ETAPAS[etapa])
     eixos[0].legend(frameon=False, fontsize=9, loc="lower right", bbox_to_anchor=(1.0, -0.42), ncol=2)
@@ -499,14 +568,14 @@ def grafico_dispersao(esc):
     fig, eixos = plt.subplots(1, 3, figsize=(15, 4.4), sharey=True)
     for ax, etapa in zip(eixos, ETAPAS):
         d = esc[(esc["etapa"] == etapa)].dropna(subset=["n_2025", "p_2025"])
-        for rede, cor in (("Estadual", COBALTO), ("Municipal", TERRACOTA), ("Federal", VERDE)):
+        for rede, cor in (("Estadual", LOUSA), ("Municipal", CANETA), ("Federal", OCRE)):
             g = d[d["rede"] == rede]
             if len(g):
                 ax.scatter(g["p_2025"] * 100, g["n_2025"], s=26, color=cor, alpha=0.8, label=rede,
                            edgecolor="white", linewidth=0.6)
         ax.set_title(ETAPAS[etapa])
         ax.set_xlabel("Aprovação: indicador de rendimento (P), em %")
-        ax.grid(color="#e6e9ed")
+        ax.grid(color="#E7E3D8")
         ax.set_axisbelow(True)
     eixos[0].set_ylabel("Aprendizado: nota SAEB padronizada (N)")
     eixos[0].legend(frameon=False, fontsize=9)
@@ -514,6 +583,45 @@ def grafico_dispersao(esc):
                  x=0.01, ha="left", fontsize=14, fontweight="bold", y=1.03)
     fig.tight_layout()
     salvar(fig, "aprendizado_x_aprovacao.png")
+
+
+def grafico_parte_nota(no):
+    """Gráfico da pergunta principal: média, por escola, da parte da nota e da parte
+    da aprovação na variação do IDEB de 2019 a 2025, com o intervalo de 95%."""
+    d = no[no["rede"] != "Todas"].copy()
+    d["o"] = d["etapa"].map({"AI": 0, "AF": 1, "EM": 2})
+    d = d.sort_values(["o", "rede"]).reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(10, 0.62 * len(d) + 1.6))
+    for yy, linha in d.iterrows():
+        cor = CANETA if linha["rede"] == "Municipal" else LOUSA
+        for col, ic, desloc, marcador, c in (("media_parte_nota", "ic95_parte_nota", -0.12, "o", cor),
+                                             ("media_parte_aprovacao", "ic95_parte_aprovacao", 0.16, "D", APROVACAO)):
+            lo, hi = (float(v) for v in linha[ic].split(" a "))
+            ax.plot([lo, hi], [yy + desloc] * 2, color=c, linewidth=2.4 if col.endswith("nota") else 1.6,
+                    solid_capstyle="round")
+            ax.scatter([linha[col]], [yy + desloc], color=c, marker=marcador,
+                       s=58 if marcador == "o" else 34, zorder=3, edgecolor="white", linewidth=0.8)
+        ax.text(0.66, yy - 0.12, f"{'+' if linha['media_parte_nota'] >= 0 else ''}{br(linha['media_parte_nota'], 2)}",
+                va="center", fontsize=9.5, fontweight="bold", color=cor)
+    ax.axvline(0, color=TINTA, linewidth=1)
+    ax.set_yticks(range(len(d)))
+    ax.set_yticklabels([f"{NOME_CURTO[e]} · {r.lower()} ({n} escolas)" for e, r, n in
+                        zip(d["etapa"], d["rede"], d["escolas"])])
+    ax.invert_yaxis()
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(-0.65, 0.78)
+    ax.set_xticks([-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6])
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: br(v)))
+    ax.set_xlabel("pontos de IDEB ganhos (+) ou perdidos (-) de 2019 a 2025, média por escola")
+    ax.grid(axis="x", color="#E7E3D8")
+    ax.set_axisbelow(True)
+    ax.scatter([], [], color=GRAFITE, marker="o", label="parte da nota do SAEB")
+    ax.scatter([], [], color=APROVACAO, marker="D", label="parte da aprovação")
+    ax.legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
+    ax.set_title("Cada escola comparada com ela mesma: as municipais perderam IDEB pela nota\n"
+                 "(linha = intervalo de 95% por bootstrap)", fontsize=12.5)
+    fig.tight_layout()
+    salvar(fig, "parte_da_nota_por_rede.png")
 
 
 def grafico_variacao(var):
@@ -525,7 +633,7 @@ def grafico_variacao(var):
     ax.set_ylim(0, 100)
     ax.set_xticks(range(2009, 2026, 2))
     ax.set_ylabel("% das escolas que caíram")
-    ax.grid(axis="y", color="#e6e9ed")
+    ax.grid(axis="y", color="#E7E3D8")
     ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=9.5)
     ax.set_title("Escolas públicas que tiveram IDEB menor que na edição anterior")
@@ -633,7 +741,47 @@ def calcular_numeros(r):
                       if ca05 > sp05 and ca25 < sp25
                       else "a diferença mudou de " + br(ca05 - sp05) + " para " + br(ca25 - sp25) + " ponto")
 
+    # pergunta principal: parte da nota e da aprovação, média por escola (consulta 10 + bootstrap)
+    no = r["11_nota_ou_aprovacao"].set_index(["etapa", "rede"])
+    tr = r["12_trajetoria_por_rede"].set_index("etapa")
+
+    def ic(texto, casas=2, perda=False):
+        lo, hi = (float(v) for v in texto.split(" a "))
+        if perda:  # escrito como perda: "-0,50 a -0,20" vira "0,20 a 0,50"
+            lo, hi = -hi, -lo
+        return f"{br(lo, casas)} a {br(hi, casas)}"
+
+    def p_txt(p):
+        return "menor que 0,001" if p < 0.001 else br(p, 3)
+
+    for (e, rede), linha in no.iterrows():
+        k = f"{e}_{rede.lower()}"
+        t[f"{k}_escolas_pares"] = inteiro(linha["escolas"])
+        t[f"{k}_pnota"] = br(linha["media_parte_nota"], 2)
+        t[f"{k}_pnota_ic"] = ic(linha["ic95_parte_nota"])
+        t[f"{k}_pnota_p"] = p_txt(linha["p_parte_nota"])
+        t[f"{k}_papr"] = br(linha["media_parte_aprovacao"], 2)
+        t[f"{k}_papr_ic"] = ic(linha["ic95_parte_aprovacao"])
+        t[f"{k}_nota_caiu_n"] = inteiro(linha["escolas_nota_caiu"])
+        t[f"{k}_nota_caiu_pct"] = br(linha["pct_escolas_nota_caiu"])
+        if float(linha["ic95_parte_nota"].split(" a ")[1]) < 0:  # perda só quando o intervalo todo é negativo
+            t[f"{k}_perda_nota"] = br(-linha["media_parte_nota"], 2)
+            t[f"{k}_perda_nota_ic"] = ic(linha["ic95_parte_nota"], perda=True)
+    t["papr_min"] = br(no["media_parte_aprovacao"].min(), 2)
+    t["papr_max"] = br(no["media_parte_aprovacao"].max(), 2)
+    for e, linha in tr.iterrows():
+        t[f"{e}_traj_dif"] = br(abs(linha["diferenca"]), 2)
+        t[f"{e}_traj_dif_ic"] = ic(linha["ic95"], perda=linha["diferenca"] < 0)
+        t[f"{e}_traj_p"] = p_txt(linha["p_permutacao"])
+
     conclusoes = [
+        f"Pergunta principal: de 2019 a 2025, cada escola pública comparada com ela mesma, a escola "
+        f"municipal de anos iniciais perdeu em média {t['AI_municipal_perda_nota']} ponto de IDEB pela nota do "
+        f"SAEB (intervalo de 95%: {t['AI_municipal_perda_nota_ic']}; {t['AI_municipal_escolas_pares']} escolas), "
+        f"e a de anos finais {t['AF_municipal_perda_nota']} ({t['AF_municipal_perda_nota_ic']}; "
+        f"{t['AF_municipal_escolas_pares']} escolas). A estadual de anos iniciais ficou em "
+        f"{t['AI_estadual_pnota']} ({t['AI_estadual_pnota_ic']}). A parte da aprovação foi pequena em todos "
+        f"os grupos (entre {t['papr_min']} e {t['papr_max']} ponto).",
         f"Meta: a rede pública de Campinas só bateu a meta do IDEB em {t['AI_edicoes_batida']} de "
         f"{t['AI_edicoes_meta']} edições nos anos iniciais (a última em {t['AI_ultima_batida']}) e em "
         f"{t['AF_edicoes_batida']} de {t['AF_edicoes_meta']} nos anos finais (a última em {t['AF_ultima_batida']}). "
@@ -673,6 +821,9 @@ def calcular_numeros(r):
     ]
     # os 3 números principais, já formatados, para o README e o post
     destaques = [
+        {"numero": t["AI_municipal_pnota"],
+         "texto": f"ponto de IDEB perdido pela nota, em média, por escola municipal de anos iniciais de 2019 a 2025 "
+                  f"(intervalo de 95%: {t['AI_municipal_pnota_ic']})"},
         {"numero": f"{t['AF_todas_pct_meta']}%",
          "texto": "das escolas públicas de anos finais já chegaram à meta de 2021"},
         {"numero": f"{t['AI_municipal_pct_meta']}%",
@@ -702,6 +853,8 @@ def gerar_painel(t, conclusoes, r):
         "variacao": registros(r["05_variacao_por_edicao"]),
         "escolas": registros(escolas.drop(columns=["id_escola"])),
         "estatistica": registros(r["08_estatistica"]),
+        "notaAprovacao": registros(r["11_nota_ou_aprovacao"]),
+        "trajetoria": registros(r["12_trajetoria_por_rede"]),
     }
     valores = {chave: html.escape(str(valor)) for chave, valor in t.items()}
     for n, c in enumerate(conclusoes, start=1):
@@ -722,12 +875,14 @@ def main():
     r = rodar_consultas(con)
     con.close()
     estatistica(r)
+    nota_ou_aprovacao(r)
 
     grafico_serie(r["01_serie_historica"])
     grafico_meta(r["02_meta_por_edicao"], r["03_meta_final_em_2025"])
     grafico_decomposicao(r["04_decomposicao"])
     grafico_dispersao(r["07_escolas"])
     grafico_variacao(r["05_variacao_por_edicao"])
+    grafico_parte_nota(r["11_nota_ou_aprovacao"])
 
     t, conclusoes, destaques = calcular_numeros(r)
     (RESULTADOS / "numeros.json").write_text(
