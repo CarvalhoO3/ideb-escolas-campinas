@@ -1,5 +1,5 @@
 -- Edição a edição, quantas escolas públicas de Campinas subiram, ficaram iguais
--- ou caíram no IDEB em relação à edição anterior em que tiveram nota.
+-- ou caíram no IDEB em relação à edição imediatamente anterior (2 anos antes).
 -- LAG pega o IDEB anterior de cada escola; a mediana da variação sai no Python.
 WITH serie AS (
     SELECT etapa, rede, id_escola, ano, ideb,

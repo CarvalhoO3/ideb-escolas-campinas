@@ -266,6 +266,7 @@ table { width: 100%; border-collapse: collapse; font-size: var(--mini); }
 thead th { position: sticky; top: 0; z-index: 1; background: var(--papel-2); text-align: left; font-weight: 650; color: var(--grafite); line-height: 1.25; padding: 0; border-bottom: 1px solid var(--linha-forte); }
 th button { display: flex; align-items: center; gap: 0.3rem; width: 100%; min-height: 44px; padding: 0.35rem 0.55rem; text-align: inherit; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
 th button:hover, th[aria-sort] button { color: var(--tinta); }
+thead th.fixa { padding: 0.35rem 0.55rem; height: 44px; vertical-align: middle; }
 th .seta { display: inline-block; width: 0.8em; font-size: 0.8em; }
 th.num, td.num { text-align: right; }
 th.num button { justify-content: flex-end; }
@@ -476,7 +477,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
       <span class="num">Ferramenta</span>
       <h2 id="s5">Procure uma escola</h2>
       <p class="resposta">Veja o IDEB de cada escola pública da cidade desde 2019 e se ela já chegou à meta de 2021.</p>
-      <p class="apoio">A tabela começa pelas que mais subiram de 2019 a 2025. Nos anos iniciais, a maior subida foi da $AI_top_escola ($AI_top_de para $AI_top_para). Toque no cabeçalho para ordenar por outra coluna.</p>
+      <p class="apoio">A tabela começa pelas que mais subiram de 2019 a 2025. Nos anos iniciais, a maior subida foi da $AI_top_escola ($AI_top_de para $AI_top_para). Toque no nome de uma coluna para reordenar. As colunas 2025 e "Em 2025" não têm ordenação, para a tabela não virar um ranking das escolas.</p>
     </div>
     <div class="painel">
       <div class="so-com-js">
@@ -495,10 +496,10 @@ details.ver-tabela summary:hover { text-decoration: underline; }
               <th scope="col" class="num" data-campo="ideb_2019"><button type="button">2019<span class="seta" aria-hidden="true"></span></button></th>
               <th scope="col" class="num" data-campo="ideb_2021"><button type="button">2021<span class="seta" aria-hidden="true"></span></button></th>
               <th scope="col" class="num" data-campo="ideb_2023"><button type="button">2023<span class="seta" aria-hidden="true"></span></button></th>
-              <th scope="col" class="num" data-campo="ideb_2025"><button type="button">2025<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num fixa">2025</th>
               <th scope="col" class="num" data-campo="variacao"><button type="button">Variação 2019 a 2025<span class="seta" aria-hidden="true"></span></button></th>
               <th scope="col" class="num" data-campo="meta_2021"><button type="button">Meta de 2021<span class="seta" aria-hidden="true"></span></button></th>
-              <th scope="col" data-campo="distancia"><button type="button">Em 2025<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="fixa">Em 2025</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -531,7 +532,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
     <div>
       <dl class="feito">
         <div><dt>Fonte</dt><dd>Planilhas de resultados do IDEB por escola, município, estado e Brasil, edição 2025, na <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados">página de resultados do INEP</a>.</dd></div>
-        <div><dt>Licença</dt><dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dados.gov.br/dados/conjuntos-dados/inep-indicador-educacional-da-educacao-basica-indice-de-desenvolvimento-da-educacao-basica-ideb">página do conjunto no dados.gov.br</a>. Dados abertos federais também têm reuso livre com citação da fonte pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>.</dd></div>
+        <div><dt>Licença</dt><dd>As duas fontes oficiais indicam licenças diferentes. O rodapé do <a href="https://www.gov.br/inep/pt-br">site do INEP</a> traz Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0); a <a href="https://dados.gov.br/dados/conjuntos-dados/inep-indicador-educacional-da-educacao-basica-indice-de-desenvolvimento-da-educacao-basica-ideb">página do conjunto no dados.gov.br</a>, publicada pelo INEP, indica Creative Commons Atribuição (CC BY). Por isso esta página publica só resultados agregados e um recorte por escola, com a fonte citada, sem redistribuir as planilhas originais. Dados abertos federais também têm reuso livre com citação da fonte pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>.</dd></div>
         <div><dt>Período</dt><dd>Edições de 2005 a 2025 (a cada dois anos). No ensino médio, o IDEB por escola começa em 2017. $escolas_total escolas públicas de Campinas (código IBGE 3509502); as privadas ficaram de fora.</dd></div>
         <div><dt>Conta do IDEB</dt><dd>IDEB = nota padronizada do SAEB (N, de 0 a 10) vezes o indicador de aprovação (P, de 0 a 1). A variação foi separada em duas partes que somam o total: aprendizado = (N final menos N inicial) vezes P inicial; fluxo = (P final menos P inicial) vezes N final.</dd></div>
         <div><dt>Comparação</dt><dd>Campinas, estado e Brasil comparados na rede pública. No ensino médio, a planilha do estado não tem a linha "pública", então a comparação usa a rede estadual.</dd></div>
@@ -546,7 +547,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
   </section>
 
   <footer class="rodape">
-    <p>Fonte: INEP, resultados do IDEB 2005 a 2025, licença CC BY. Análise de dados públicos, sem juízo sobre escolas ou profissionais.</p>
+    <p>Fonte: INEP, resultados do IDEB 2005 a 2025. Licença: CC BY no dados.gov.br e CC BY-ND 3.0 no rodapé do site do INEP; aqui estão só resultados agregados e um recorte por escola, com a fonte citada. Análise de dados públicos, sem juízo sobre escolas ou profissionais.</p>
     <p>Luan Carvalho · SQL (SQLite) · Python (pandas, matplotlib)</p>
   </footer>
 </main>

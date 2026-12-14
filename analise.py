@@ -629,7 +629,8 @@ def calcular_numeros(r):
     sp05 = nota("AI", "Estado de SP", 2005, "ideb")
     ca05 = nota("AI", "Campinas", 2005, "ideb")
     ca25, sp25 = vg.loc["AI", "campinas_2025"], vg.loc["AI", "sp_2025"]
-    t["AI_virada"] = ("a cidade começou na frente e hoje está atrás" if ca05 > sp05 and ca25 < sp25
+    t["AI_virada"] = (f"a cidade começou na frente e hoje está um pouco abaixo ({t['AI_campinas']} contra {t['AI_sp']})"
+                      if ca05 > sp05 and ca25 < sp25
                       else "a diferença mudou de " + br(ca05 - sp05) + " para " + br(ca25 - sp25) + " ponto")
 
     conclusoes = [
@@ -665,8 +666,10 @@ def calcular_numeros(r):
         f"{t['AF_dif_redes']} ponto. A maior subida de 2019 a 2025 nos anos iniciais foi da escola "
         f"{t['AI_top_escola']} ({t['AI_top_de']} para {t['AI_top_para']}).",
         f"Recomendação: concentrar o esforço no aprendizado dos anos finais (6º ao 9º ano), em especial "
-        f"matemática, e nas escolas municipais de anos iniciais. É onde a distância até a meta é maior, e a "
-        f"aprovação já não tem espaço para puxar o IDEB: o ganho daqui para a frente precisa vir da nota.",
+        f"matemática, e nas escolas municipais de anos iniciais. As escolas municipais são onde a distância até "
+        f"a meta é maior, mas isso não prova que a causa seja a rede: as duas redes atendem bairros diferentes, "
+        f"e estes dados não trazem o nível socioeconômico das escolas. A aprovação já não tem espaço para puxar "
+        f"o IDEB: o ganho daqui para a frente precisa vir da nota.",
     ]
     # os 3 números principais, já formatados, para o README e o post
     destaques = [

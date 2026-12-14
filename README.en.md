@@ -19,7 +19,7 @@ IDEB is Brazil's official basic education index (0 to 10), published by INEP. It
 ## Data
 
 - **Source:** [INEP IDEB results](https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados), 2025 release (2005 to 2025 series), by school, municipality, state and country.
-- **License:** Creative Commons Attribution (CC BY), as stated on the [dataset page at Brazil's open data portal](https://dados.gov.br/dados/conjuntos-dados/inep-indicador-educacional-da-educacao-basica-indice-de-desenvolvimento-da-educacao-basica-ideb). Source: INEP.
+- **License:** the two official sources state different licenses, and this project shows both. The footer of the [INEP website](https://www.gov.br/inep/pt-br) states Creative Commons Attribution-NoDerivatives 3.0 (CC BY-ND 3.0). The [dataset page at Brazil's open data portal](https://dados.gov.br/dados/conjuntos-dados/inep-indicador-educacional-da-educacao-basica-indice-de-desenvolvimento-da-educacao-basica-ideb), published by INEP, states Creative Commons Attribution (CC BY). For that reason the project publishes only aggregated results and a per-school extract (IDEB, target and scores of the Campinas public schools), always citing the source, and does not redistribute the original spreadsheets. Source: INEP.
 - **Scope:** 212 state, municipal and federal public schools in Campinas, compared with São Paulo state and Brazil.
 
 ## What was done
@@ -31,7 +31,7 @@ IDEB is Brazil's official basic education index (0 to 10), published by INEP. It
 
 ## What I would do with this
 
-Focus on learning in grades 6 to 9, especially math, and on municipal schools in grades 1 to 5, where the gap to the target is largest. Pass rates are already near the ceiling, so future gains have to come from test scores.
+Focus on learning in grades 6 to 9, especially math, and on municipal schools in grades 1 to 5. Municipal schools are where the gap to the target is largest, but that does not prove the network is the cause: the two networks serve different neighborhoods and this data has no socioeconomic information. Pass rates are already near the ceiling, so future gains have to come from test scores.
 
 ## How to run
 
