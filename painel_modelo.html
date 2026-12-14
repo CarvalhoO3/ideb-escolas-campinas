@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDEB em Campinas: as escolas públicas estão batendo a meta? | Luan Carvalho</title>
+<meta name="description" content="Painel com o IDEB de 2005 a 2025 das escolas públicas de Campinas: metas, aprendizado, aprovação e busca por escola.">
+<meta name="theme-color" content="#ECEEE9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+/* Mesma família visual do portfólio (carvalhoo3.github.io): papel frio, tinta grafite,
+   cobalto para Campinas e marca-texto amarelo só no dado que importa.
+   Detalhe próprio deste painel: a "régua da meta", uma linha de 3 a 7 pontos
+   onde cada etapa mostra 2019, 2025 e a meta que ficou para trás. */
+:root {
+  --papel: #ECEEE9;
+  --papel-2: #E1E5DE;
+  --folha: #F7F8F5;
+  --tinta: #18202D;
+  --grafite: #475163;
+  --linha: rgba(24, 32, 45, 0.16);
+  --linha-forte: rgba(24, 32, 45, 0.32);
+  --cobalto: #2B45D8;
+  --cobalto-escuro: #1F34AE;
+  --marca-texto: #F2C230;
+  --abaixo: #7D8696;
+  /* locais e partes do IDEB (paleta conferida para daltonismo contra --folha) */
+  --estado: #C2541B;
+  --brasil: #1E8A6E;
+  --fluxo: #8A6BBE;
+
+  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --pequeno: 0.875rem;
+  --mini: 0.8125rem;
+  --titulo: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --numero: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+
+  --margem: clamp(1rem, 0.5rem + 2.6vw, 3rem);
+  --largura: 78rem;
+  --espaco-secao: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --raio: 6px;
+
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 180ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 8rem; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fonte); font-size: var(--texto); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+td.num, .tab { font-variant-numeric: tabular-nums; }
+::selection { background: var(--marca-texto); color: var(--tinta); }
+a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; text-decoration: none; }
+.pular:focus { top: 1rem; color: var(--papel); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cabeçalho */
+.cabecalho {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.4rem var(--margem);
+  background: color-mix(in srgb, var(--papel) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.marca { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; color: var(--tinta); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.marca:hover { color: var(--tinta); }
+.marca small { font-size: 1em; font-weight: 500; color: var(--grafite); }
+.cabecalho nav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.cabecalho nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; color: var(--tinta); text-decoration: none; font-size: var(--pequeno); font-weight: 550; }
+.cabecalho nav a:hover { color: var(--cobalto); text-decoration: underline; }
+.nav-secao { display: none; }
+@media (min-width: 52rem) { .nav-secao { display: list-item; } }
+@media (max-width: 24rem) { .marca small { display: none; } }
+
+.miolo { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem); }
+
+/* Topo */
+.topo { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 0; }
+.sobrelinha { margin: 0 0 0.9rem; font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.topo h1 { font-size: var(--display); letter-spacing: -0.045em; line-height: 0.98; max-width: 18ch; margin-bottom: 1.1rem; }
+.lide { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.45; max-width: 54ch; }
+.grifo {
+  background: linear-gradient(transparent 58%, var(--marca-texto) 58%, var(--marca-texto) 92%, transparent 92%);
+  padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Assinatura: a régua da meta */
+.regua { margin: 2.25rem 0 0; padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); }
+.regua h2 { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+.regua > p { font-size: var(--pequeno); color: var(--grafite); margin-bottom: 1.25rem; }
+.regua-linhas { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
+.regua-linha { display: grid; gap: 0.35rem; }
+@media (min-width: 44rem) { .regua-linha { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: 1.25rem; } }
+.regua-nome { font-weight: 650; font-size: var(--pequeno); line-height: 1.3; }
+.regua-nome span { display: block; font-weight: 450; color: var(--grafite); font-size: var(--mini); }
+.regua-trilho { position: relative; height: 3.75rem; }
+.regua-eixo { position: absolute; left: 0; right: 0; top: 1.9rem; height: 2px; background: var(--linha-forte); }
+.regua-marca { position: absolute; top: 1.9rem; width: 1px; height: 6px; background: var(--linha-forte); }
+.regua-marca span { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; color: var(--grafite); }
+.regua-ida { position: absolute; top: calc(1.9rem - 1px); height: 4px; background: var(--abaixo); border-radius: 2px; transform-origin: right; animation: recuar 900ms var(--saida) both 200ms; }
+@keyframes recuar { from { transform: scaleX(0); } to { transform: none; } }
+.regua-ponto { position: absolute; top: 1.9rem; width: 14px; height: 14px; margin: -6px 0 0 -7px; border-radius: 50%; }
+.regua-ponto.p2019 { background: var(--folha); border: 2.5px solid var(--abaixo); }
+.regua-ponto.p2025 { background: var(--cobalto); box-shadow: 0 0 0 2px var(--folha); }
+.regua-meta { position: absolute; top: calc(1.9rem - 12px); width: 0; height: 26px; border-left: 3px solid var(--tinta); margin-left: -1.5px; }
+.regua-rotulo { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--mini); font-weight: 700; white-space: nowrap; }
+.regua-rotulo.meta { color: var(--tinta); }
+.regua-rotulo.r2025 { color: var(--cobalto); }
+.regua-legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linha); font-size: var(--mini); color: var(--grafite); }
+.regua-legenda span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.leg-ponto { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.leg-meta { display: inline-block; width: 0; height: 14px; border-left: 3px solid var(--tinta); }
+
+/* Indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.indicadores li { display: grid; gap: 0.3rem; align-content: start; padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--linha); }
+.ind-rotulo { font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.ind-valor { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.ind-valor small { font-size: 0.5em; letter-spacing: 0; font-weight: 600; margin-left: 0.15em; }
+.ind-contexto { font-size: var(--mini); color: var(--grafite); line-height: 1.45; max-width: 30ch; }
+
+/* Filtro geral: etapa e rede valem para todos os gráficos */
+.filtro {
+  margin: 2.5rem calc(-1 * var(--margem)) 0; padding: 0.75rem var(--margem);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem;
+  background: color-mix(in srgb, var(--papel) 92%, transparent); border-block: 1px solid var(--linha);
+}
+@media (min-width: 52rem) {
+  .filtro { position: sticky; top: 3.35rem; z-index: 15; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
+.filtro-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.filtro-rotulo { font-size: var(--mini); font-weight: 650; color: var(--grafite); margin-right: 0.25rem; }
+.filtro-resumo { margin: 0; font-size: var(--mini); color: var(--grafite); flex-basis: 100%; }
+
+/* Seções: pergunta e resposta à esquerda, a prova à direita */
+.secao { display: grid; gap: 1.25rem 2.5rem; padding-top: var(--espaco-secao); }
+.secao-cabeca .num { display: block; font-size: var(--pequeno); font-weight: 700; color: var(--cobalto); margin-bottom: 0.5rem; }
+.secao-cabeca h2 { font-size: var(--titulo); margin-bottom: 0.9rem; }
+.resposta { font-size: 1.0625rem; line-height: 1.5; max-width: 40ch; }
+.secao-cabeca .apoio { font-size: var(--pequeno); color: var(--grafite); max-width: 42ch; }
+@media (min-width: 62rem) {
+  .secao { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .secao-cabeca { position: sticky; top: 9rem; align-self: start; }
+}
+
+.painel { background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(1rem, 0.75rem + 1vw, 1.5rem); min-width: 0; }
+.painel-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+.painel-titulo { margin: 0 0 0.75rem; font-size: var(--pequeno); font-weight: 650; max-width: none; }
+.painel-titulo span { display: block; font-weight: 450; color: var(--grafite); }
+
+/* Controles */
+.alternar { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.alternar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chip {
+  min-height: 44px; padding: 0 0.85rem; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 40%, transparent); background: transparent; color: var(--tinta);
+  font: inherit; font-size: var(--mini); font-weight: 600; cursor: pointer;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida), border-color var(--rapido);
+}
+.chip:hover { border-color: var(--tinta); }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.campo { display: grid; gap: 0.35rem; min-width: 0; }
+.campo label { font-size: var(--mini); font-weight: 650; color: var(--grafite); }
+input[type="search"] {
+  min-height: 44px; width: 100%; padding: 0 0.85rem;
+  font: inherit; font-size: 1rem; color: var(--tinta);
+  background: var(--papel); border: 1.5px solid var(--linha-forte); border-radius: var(--raio);
+  transition: border-color var(--rapido);
+}
+input[type="search"]:hover { border-color: var(--tinta); }
+
+/* Gráficos em SVG */
+.grafico { position: relative; width: 100%; }
+.grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grafico svg:focus-visible { outline-offset: 6px; }
+.g-grade { stroke: rgba(24, 32, 45, 0.1); stroke-width: 1; }
+.g-eixo-txt { font-size: 12px; fill: var(--grafite); font-family: var(--fonte); }
+.g-rotulo { font-size: 12.5px; fill: var(--tinta); font-family: var(--fonte); font-weight: 500; }
+.g-rotulo.forte { font-weight: 750; }
+.g-faixa { fill: var(--papel-2); }
+.g-guia { stroke: var(--tinta); stroke-width: 1; stroke-dasharray: 3 3; }
+.g-linha { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.g-desenho { stroke-dasharray: var(--comp); stroke-dashoffset: var(--comp); animation: tracar 1100ms var(--saida) forwards; }
+@keyframes tracar { to { stroke-dashoffset: 0; } }
+.vazio-grafico { padding: 3rem 1rem; text-align: center; color: var(--grafite); font-size: var(--pequeno); }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; font-size: var(--mini); color: var(--grafite); }
+.legenda span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legenda i { display: inline-block; width: 1.4rem; height: 0; border-top: 3px solid; }
+.legenda i.tracos { border-top-style: dashed; }
+.legenda i.pontos { border-top-style: dotted; }
+.legenda i.bloco { width: 0.9rem; height: 0.7rem; border: 0; border-radius: 2px; }
+.legenda i.bolinha { width: 0.7rem; height: 0.7rem; border: 0; border-radius: 50%; }
+.legenda i.risco { width: 0.9rem; border-top: 3px solid var(--tinta); }
+
+/* Colunas (metas por edição) */
+.colunas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 14rem; margin: 0; padding: 1.5rem 0 0; list-style: none; border-bottom: 1px solid var(--linha-forte); }
+.coluna { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 3px 3px 0 0; }
+.coluna:hover .coluna-cheia, .coluna:focus-visible .coluna-cheia { filter: brightness(1.2); }
+.coluna-cheia { width: 100%; height: 100%; background: var(--cobalto); border-radius: 4px 4px 0 0; transform-origin: bottom; transition: transform 520ms var(--saida); }
+.coluna-cheia.fraca { background: var(--abaixo); }
+.coluna-valor { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.eixo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0.35rem 0 0; padding: 0; list-style: none; font-size: 0.75rem; color: var(--grafite); text-align: center; }
+.meta-final { display: grid; gap: 0.25rem 1.5rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
+@media (min-width: 40rem) { .meta-final { grid-template-columns: auto 1fr; align-items: center; } }
+.meta-final .grande { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.meta-final p { margin: 0; font-size: var(--pequeno); color: var(--grafite); }
+.meta-final strong { color: var(--tinta); }
+
+/* Decomposição: barras que saem do zero para os dois lados */
+.decomp { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.decomp li { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; gap: 0.25rem 0.75rem; align-items: center; }
+.decomp .d-nome { grid-column: 1 / -1; font-size: var(--mini); font-weight: 600; }
+.decomp .d-trilho { position: relative; height: 1.6rem; background: var(--papel); border-radius: 3px; }
+.decomp .d-zero { position: absolute; top: -4px; bottom: -4px; border-left: 2px solid var(--tinta); }
+.decomp .d-parte { position: absolute; top: 3px; bottom: 3px; transform-origin: var(--origem, left); animation: abrir 700ms var(--saida) both; }
+@keyframes abrir { from { transform: scaleX(0); } to { transform: none; } }
+.decomp .d-total { font-size: var(--pequeno); font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 40rem) {
+  .decomp li { grid-template-columns: 8rem minmax(0, 1fr) 4rem; }
+  .decomp .d-nome { grid-column: auto; text-align: right; }
+}
+.decomp-eixo { display: flex; justify-content: space-between; margin: 0.4rem 4.75rem 0 0; font-size: 0.75rem; color: var(--grafite); }
+@media (min-width: 40rem) { .decomp-eixo { margin-left: 8.75rem; } }
+.decomp-detalhe { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linha); font-size: var(--pequeno); color: var(--grafite); max-width: none; }
+.decomp-detalhe strong { color: var(--tinta); }
+
+/* Números da estatística */
+.estat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.estat li { padding: 0.85rem 0.9rem; background: var(--papel); border-radius: 4px; }
+.estat b { display: block; font-size: 1.5rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; }
+.estat span { display: block; font-size: 0.75rem; color: var(--grafite); line-height: 1.4; }
+
+/* Dica flutuante */
+.dica {
+  position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(19rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.75rem; border-radius: var(--raio); background: var(--tinta); color: var(--papel);
+  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(24, 32, 45, 0.22);
+  opacity: 0; transition: opacity 120ms;
+}
+.dica.visivel { opacity: 1; }
+.dica b { display: block; font-size: var(--pequeno); margin-bottom: 0.15rem; }
+
+/* Busca de escolas */
+.busca-topo { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+@media (min-width: 44rem) { .busca-topo { grid-template-columns: 1fr auto; align-items: end; } }
+.contagem { margin: 0; font-size: var(--pequeno); color: var(--grafite); }
+.contagem strong { color: var(--tinta); }
+.tabela-rolagem { overflow: auto; max-height: 34rem; border: 1px solid var(--linha); border-radius: 4px; background: var(--folha); }
+table { width: 100%; border-collapse: collapse; font-size: var(--mini); }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--papel-2); text-align: left; font-weight: 650; color: var(--grafite); line-height: 1.25; padding: 0; border-bottom: 1px solid var(--linha-forte); }
+th button { display: flex; align-items: center; gap: 0.3rem; width: 100%; min-height: 44px; padding: 0.35rem 0.55rem; text-align: inherit; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+th button:hover, th[aria-sort] button { color: var(--tinta); }
+th .seta { display: inline-block; width: 0.8em; font-size: 0.8em; }
+th.num, td.num { text-align: right; }
+th.num button { justify-content: flex-end; }
+td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+tbody tr:hover { background: var(--papel); }
+td.nome { min-width: 12rem; font-weight: 550; }
+td.nome small { display: block; font-weight: 450; color: var(--grafite); }
+.selo { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-weight: 700; font-size: 0.75rem; white-space: nowrap; }
+.selo.sim { background: var(--marca-texto); color: var(--tinta); }
+.selo.nao { background: var(--papel-2); color: var(--tinta); }
+.vazio { padding: 1.5rem 0.75rem; text-align: center; color: var(--grafite); }
+.nota-tabela { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--grafite); max-width: none; }
+details.ver-tabela { margin-top: 1.25rem; border-top: 1px solid var(--linha); }
+details.ver-tabela summary { display: flex; align-items: center; min-height: 44px; font-size: var(--pequeno); font-weight: 600; color: var(--cobalto); cursor: pointer; }
+details.ver-tabela summary:hover { text-decoration: underline; }
+
+/* Recomendação */
+.recomendacao { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+.recomendacao li { counter-increment: passo; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; padding: 1.25rem; background: var(--folha); }
+.recomendacao li::before { content: counter(passo); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tinta); color: var(--papel); font-weight: 750; }
+.recomendacao h3 { font-size: 1.0625rem; margin: 0.35rem 0 0.4rem; letter-spacing: -0.01em; }
+.recomendacao p { margin: 0; font-size: var(--pequeno); color: var(--grafite); }
+
+/* Imagens de reserva: aparecem só sem JavaScript */
+.reserva-img { display: block; width: 100%; height: auto; border-radius: 4px; outline: 1px solid rgba(0, 0, 0, 0.1); outline-offset: -1px; }
+.com-js .reserva-img { display: none; }
+
+/* Como foi feito */
+.feito { display: grid; margin: 0; }
+.feito > div { display: grid; gap: 0.2rem 2rem; padding: 1rem 0; border-top: 1px solid var(--linha); }
+.feito > div:last-child { border-bottom: 1px solid var(--linha); }
+.feito dt { font-weight: 700; }
+.feito dd { margin: 0; color: var(--grafite); }
+@media (min-width: 40rem) { .feito > div { grid-template-columns: 9rem 1fr; } }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.15rem;
+  border: 1.5px solid var(--tinta); border-radius: 999px; color: var(--tinta); background: transparent;
+  font-weight: 600; font-size: var(--pequeno); text-decoration: none;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida);
+}
+.botao:hover { background: var(--tinta); color: var(--papel); text-decoration: none; }
+.botao:active { transform: scale(0.97); }
+.botao-principal { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
+.botao-principal:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); color: #fff; }
+
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: var(--espaco-secao); padding: 1.5rem 0 2rem; border-top: 1px solid var(--linha); color: var(--grafite); font-size: var(--mini); }
+.rodape p { margin: 0; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+@media print {
+  .cabecalho, .filtro, .acoes { display: none; }
+  .tabela-rolagem { max-height: none; overflow: visible; }
+}
+</style>
+<noscript><style>.so-com-js { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="marca" href="https://carvalhoo3.github.io/" aria-label="Luan Carvalho, voltar ao portfólio">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+    <span>Luan Carvalho <small>· portfólio</small></span>
+  </a>
+  <nav aria-label="Seções do painel">
+    <ul>
+      <li class="nav-secao"><a href="#evolucao">Evolução</a></li>
+      <li class="nav-secao"><a href="#escolas">Escolas</a></li>
+      <li class="nav-secao"><a href="#como-foi-feito">Como foi feito</a></li>
+      <li><a href="https://github.com/CarvalhoO3/ideb-escolas-campinas">Código</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo" class="miolo">
+  <section class="topo" aria-labelledby="titulo">
+    <p class="sobrelinha">Análise de dados · IDEB (INEP) · Campinas, 2005 a 2025</p>
+    <h1 id="titulo">As escolas públicas de Campinas estão batendo a meta do IDEB?</h1>
+    <p class="lide">Na maioria, não. Em 2025 o IDEB da rede pública ficou abaixo do de 2019 nas três etapas, e <span class="grifo">só $AF_todas_pct_meta% das escolas de anos finais chegaram à meta</span> que o INEP tinha marcado para 2021.</p>
+
+    <div class="regua so-com-js" role="group" aria-labelledby="regua-titulo">
+      <h2 id="regua-titulo">Onde a rede pública está, e onde devia estar</h2>
+      <p>IDEB de Campinas em cada etapa, numa régua de 3 a 7 pontos (o índice vai de 0 a 10).</p>
+      <ul class="regua-linhas" id="regua"></ul>
+      <div class="regua-legenda">
+        <span><i class="leg-ponto" style="border: 2.5px solid var(--abaixo)"></i>2019</span>
+        <span><i class="leg-ponto" style="background: var(--cobalto)"></i>2025</span>
+        <span><i class="leg-meta"></i>meta de 2021, a última que o INEP fixou</span>
+      </div>
+    </div>
+
+    <ul class="indicadores" aria-label="Indicadores principais">
+      <li><span class="ind-rotulo">Anos finais: escolas na meta</span><span class="ind-valor">$AF_todas_pct_meta<small>%</small></span><span class="ind-contexto">$AF_todas_chegaram de $AF_todas_n_meta escolas públicas já chegaram à meta de 2021.</span></li>
+      <li><span class="ind-rotulo">Anos iniciais: municipais na meta</span><span class="ind-valor">$AI_municipal_pct_meta<small>%</small></span><span class="ind-contexto">Nas estaduais da cidade, $AI_estadual_pct_meta% chegaram.</span></li>
+      <li><span class="ind-rotulo">IDEB dos anos finais em 2025</span><span class="ind-valor">$AF_campinas</span><span class="ind-contexto">Era $AF_2019 em 2019. A meta de 2021 era $AF_meta2021, e o estado de SP tem $AF_sp.</span></li>
+      <li><span class="ind-rotulo">Anos iniciais: aprovam 95% ou mais</span><span class="ind-valor">$AI_pct_aprov95<small>%</small></span><span class="ind-contexto">das escolas. A aprovação está no teto; o que segura o IDEB é a nota.</span></li>
+    </ul>
+  </section>
+
+  <div class="filtro so-com-js" role="group" aria-label="Filtro dos gráficos">
+    <fieldset class="alternar filtro-grupo" id="f-etapa">
+      <legend>Etapa</legend>
+      <span class="filtro-rotulo" aria-hidden="true">Etapa</span>
+      <button type="button" class="chip" data-valor="AI" aria-pressed="false">Anos iniciais</button>
+      <button type="button" class="chip" data-valor="AF" aria-pressed="true">Anos finais</button>
+      <button type="button" class="chip" data-valor="EM" aria-pressed="false">Ensino médio</button>
+    </fieldset>
+    <fieldset class="alternar filtro-grupo" id="f-rede">
+      <legend>Rede</legend>
+      <span class="filtro-rotulo" aria-hidden="true">Rede</span>
+      <button type="button" class="chip" data-valor="Todas" aria-pressed="true">Todas públicas</button>
+      <button type="button" class="chip" data-valor="Estadual" aria-pressed="false">Estadual</button>
+      <button type="button" class="chip" data-valor="Municipal" aria-pressed="false">Municipal</button>
+    </fieldset>
+    <p class="filtro-resumo" id="filtro-resumo" aria-live="polite"></p>
+  </div>
+
+  <section class="secao" id="evolucao" aria-labelledby="s1">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 1</span>
+      <h2 id="s1">A melhora parou?</h2>
+      <p class="resposta">Parou em 2019. Em 2025 a rede pública teve $AI_campinas nos anos iniciais (era $AI_2019), $AF_campinas nos anos finais (era $AF_2019) e $EM_campinas no ensino médio (era $EM_2019).</p>
+      <p class="apoio">Em 2005, Campinas tinha $AI_campinas_2005 nos anos iniciais e o estado $AI_sp_2005. Em 2025, a cidade tem $AI_campinas e o estado $AI_sp. A meta só bateu em $AF_edicoes_batida de $AF_edicoes_meta edições nos anos finais, a última em $AF_ultima_batida.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="serie-titulo" aria-live="polite"></p>
+      <div class="grafico so-com-js" id="graf-serie"></div>
+      <div class="legenda so-com-js" id="serie-legenda"></div>
+      <img class="reserva-img" src="graficos/serie_ideb.png" alt="IDEB de 2005 a 2025 de Campinas, do estado de SP e do Brasil nas três etapas, com as metas de Campinas" loading="lazy">
+      <details class="ver-tabela so-com-js">
+        <summary>Ver os números do gráfico em tabela</summary>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Tabela da série histórica, com rolagem">
+          <table id="tab-serie">
+            <caption class="so-leitor">IDEB por ano na etapa e rede escolhidas.</caption>
+            <thead><tr><th scope="col"><button type="button" disabled>Ano</button></th><th scope="col" class="num"><button type="button" disabled>Campinas</button></th><th scope="col" class="num"><button type="button" disabled>Meta de Campinas</button></th><th scope="col" class="num"><button type="button" disabled>Estado de SP</button></th><th scope="col" class="num"><button type="button" disabled>Brasil</button></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="secao" id="metas" aria-labelledby="s2">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 2</span>
+      <h2 id="s2">Quantas escolas bateram a própria meta?</h2>
+      <p class="resposta">Cada vez menos. Nos anos iniciais, $AI_todas_2015_pct% das escolas públicas bateram a meta em 2015; em 2021, foram $AI_todas_2021_pct%.</p>
+      <p class="apoio">O INEP não fixou metas para 2023 e 2025. Por isso a régua de 2025 é a meta final do ciclo, a de 2021: só $AF_todas_pct_meta% das escolas de anos finais chegaram a ela, e $AI_municipal_pct_meta% das municipais de anos iniciais.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="meta-titulo" aria-live="polite"></p>
+      <div class="so-com-js">
+        <ul class="colunas" id="graf-meta" aria-label="Escolas que bateram a meta, por edição"></ul>
+        <ul class="eixo" id="eixo-meta" aria-hidden="true"></ul>
+        <div class="meta-final" id="meta-final"></div>
+      </div>
+      <img class="reserva-img" src="graficos/meta_escolas.png" alt="Parte das escolas públicas que bateram a própria meta em cada edição e que já chegaram à meta de 2021 em 2025" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="travou" aria-labelledby="s3">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 3</span>
+      <h2 id="s3">Onde a melhora travou: na nota ou na aprovação?</h2>
+      <p class="resposta">Na nota. O IDEB é a nota do SAEB (aprendizado) vezes a aprovação (fluxo). De 2019 a 2025, a nota de Campinas caiu $nota_caiu_em e tirou $AF_dec_apr_abs ponto do IDEB dos anos finais; a aprovação foi de $AF_p2019% para $AF_p2025%.</p>
+      <p class="apoio">No 9º ano, matemática foi de $AF_mat_2019 para $AF_mat_2025 na escala do SAEB, e português de $AF_por_2019 para $AF_por_2025. O Brasil subiu no mesmo período, puxado pela aprovação ($brasil_puxado_fluxo).</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="f-periodo">
+          <legend>Período da comparação</legend>
+          <button type="button" class="chip" data-valor="fim" aria-pressed="true">2019 a 2025</button>
+          <button type="button" class="chip" data-valor="inicio" aria-pressed="false">Do início a 2019</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="decomp-titulo" aria-live="polite"></p>
+      <div class="so-com-js">
+        <ul class="decomp" id="graf-decomp"></ul>
+        <div class="decomp-eixo" id="decomp-eixo" aria-hidden="true"></div>
+        <div class="legenda"><span><i class="bloco" style="background: var(--cobalto)"></i>aprendizado (nota do SAEB)</span><span><i class="bloco" style="background: var(--fluxo)"></i>fluxo (aprovação)</span></div>
+        <p class="decomp-detalhe" id="decomp-detalhe"></p>
+      </div>
+      <img class="reserva-img" src="graficos/decomposicao_2019_2025.png" alt="Variação do IDEB de 2019 a 2025 separada em aprendizado e aprovação, para Campinas, estado de SP e Brasil" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="estatistica" aria-labelledby="s4">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 4</span>
+      <h2 id="s4">Entre as escolas, o que separa IDEB alto de baixo?</h2>
+      <p class="resposta">A nota. Nos anos finais, sozinha, ela acompanha $AF_r2_nota% da diferença de IDEB entre as escolas; a aprovação, $AF_r2_aprov%.</p>
+      <p class="apoio">De 2019 a 2025, a correlação entre a variação do IDEB de cada escola e a variação da nota foi $AF_r_var_nota nos anos finais, contra $AF_r_var_aprov com a variação da aprovação. Correlação mostra o que anda junto, não prova causa.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="disp-titulo" aria-live="polite"></p>
+      <div class="grafico so-com-js" id="graf-disp"></div>
+      <div class="legenda so-com-js" id="disp-legenda"></div>
+      <ul class="estat so-com-js" id="estat"></ul>
+      <img class="reserva-img" src="graficos/aprendizado_x_aprovacao.png" alt="Cada escola pública de Campinas em 2025: aprovação no eixo horizontal e nota do SAEB no vertical" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="escolas" aria-labelledby="s5">
+    <div class="secao-cabeca">
+      <span class="num">Ferramenta</span>
+      <h2 id="s5">Procure uma escola</h2>
+      <p class="resposta">Veja o IDEB de cada escola pública da cidade desde 2019 e se ela já chegou à meta de 2021.</p>
+      <p class="apoio">A tabela começa pelas que mais subiram de 2019 a 2025. Nos anos iniciais, a maior subida foi da $AI_top_escola ($AI_top_de para $AI_top_para). Toque no cabeçalho para ordenar por outra coluna.</p>
+    </div>
+    <div class="painel">
+      <div class="so-com-js">
+        <div class="busca-topo">
+          <div class="campo">
+            <label for="busca">Nome da escola</label>
+            <input type="search" id="busca" placeholder="Ex.: Orosimbo Maia" autocomplete="off">
+          </div>
+          <p class="contagem" id="contagem" aria-live="polite"></p>
+        </div>
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Escolas, com rolagem">
+          <table id="tab-esc">
+            <caption class="so-leitor">Escolas públicas de Campinas na etapa e rede escolhidas. Use os botões do cabeçalho para ordenar.</caption>
+            <thead><tr>
+              <th scope="col" data-campo="escola" data-tipo="texto"><button type="button">Escola<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="ideb_2019"><button type="button">2019<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="ideb_2021"><button type="button">2021<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="ideb_2023"><button type="button">2023<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="ideb_2025"><button type="button">2025<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="variacao"><button type="button">Variação 2019 a 2025<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="meta_2021"><button type="button">Meta de 2021<span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" data-campo="distancia"><button type="button">Em 2025<span class="seta" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="nota-tabela">"sem dado" quer dizer que o INEP não divulgou o IDEB da escola naquele ano (por exemplo, poucos alunos fizeram a prova). Escola sem meta de 2021 aparece como "sem meta". Números da base oficial, sem juízo sobre as escolas.</p>
+      </div>
+      <img class="reserva-img" src="graficos/escolas_que_cairam.png" alt="Parte das escolas públicas que tiveram IDEB menor que na edição anterior" loading="lazy">
+    </div>
+  </section>
+
+  <section class="secao" id="recomendacao" aria-labelledby="s6">
+    <div class="secao-cabeca">
+      <span class="num">Conclusão</span>
+      <h2 id="s6">Onde eu concentraria o esforço</h2>
+      <p class="resposta">A aprovação já não tem espaço para puxar o IDEB. O ganho daqui para a frente precisa vir da nota.</p>
+    </div>
+    <ol class="recomendacao">
+      <li><div><h3>Aprendizado nos anos finais, começando por matemática</h3><p>É a etapa mais longe da meta: $AF_todas_pct_meta% das escolas chegaram a ela, e a média de matemática do 9º ano caiu de $AF_mat_2019 para $AF_mat_2025 desde 2019.</p></div></li>
+      <li><div><h3>Escolas municipais de anos iniciais</h3><p>Só $AI_municipal_pct_meta% estão na meta, contra $AI_estadual_pct_meta% das estaduais. O IDEB médio delas em 2025 foi $AI_media_mun, contra $AI_media_est (diferença de $AI_dif_redes ponto, intervalo de 95% de $AI_dif_ic).</p></div></li>
+      <li><div><h3>Aprender com quem subiu</h3><p>Algumas escolas subiram mais de um ponto de 2019 a 2025 quase só pela nota. Vale ouvir essas equipes antes de desenhar qualquer programa novo.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="secao" id="como-foi-feito" aria-labelledby="s7">
+    <div class="secao-cabeca">
+      <span class="num">Método</span>
+      <h2 id="s7">Como foi feito</h2>
+      <p class="apoio">Os números desta página saem dos arquivos em resultados/, gerados por consultas SQL e por um script Python (analise.py).</p>
+    </div>
+    <div>
+      <dl class="feito">
+        <div><dt>Fonte</dt><dd>Planilhas de resultados do IDEB por escola, município, estado e Brasil, edição 2025, na <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados">página de resultados do INEP</a>.</dd></div>
+        <div><dt>Licença</dt><dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dados.gov.br/dados/conjuntos-dados/inep-indicador-educacional-da-educacao-basica-indice-de-desenvolvimento-da-educacao-basica-ideb">página do conjunto no dados.gov.br</a>. Dados abertos federais também têm reuso livre com citação da fonte pelo <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>.</dd></div>
+        <div><dt>Período</dt><dd>Edições de 2005 a 2025 (a cada dois anos). No ensino médio, o IDEB por escola começa em 2017. $escolas_total escolas públicas de Campinas (código IBGE 3509502); as privadas ficaram de fora.</dd></div>
+        <div><dt>Conta do IDEB</dt><dd>IDEB = nota padronizada do SAEB (N, de 0 a 10) vezes o indicador de aprovação (P, de 0 a 1). A variação foi separada em duas partes que somam o total: aprendizado = (N final menos N inicial) vezes P inicial; fluxo = (P final menos P inicial) vezes N final.</dd></div>
+        <div><dt>Comparação</dt><dd>Campinas, estado e Brasil comparados na rede pública. No ensino médio, a planilha do estado não tem a linha "pública", então a comparação usa a rede estadual.</dd></div>
+        <div><dt>Estatística</dt><dd>Correlação de Pearson entre escolas, com intervalo de 95% por reamostragem (5.000 sorteios) e valor-p por permutação, com semente fixa. A diferença entre redes estadual e municipal usa o mesmo método.</dd></div>
+        <div><dt>Cuidados</dt><dd>As metas existem só até 2021. 2021 foi a edição da pandemia, com aprovação mais flexível e menos alunos na prova. Escola sem participação suficiente no SAEB fica sem IDEB. Os números mostram associação, não causa.</dd></div>
+      </dl>
+      <div class="acoes">
+        <a class="botao botao-principal" href="https://github.com/CarvalhoO3/ideb-escolas-campinas">Ver o código no GitHub</a>
+        <a class="botao" href="https://carvalhoo3.github.io/">Voltar ao portfólio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <p>Fonte: INEP, resultados do IDEB 2005 a 2025, licença CC BY. Análise de dados públicos, sem juízo sobre escolas ou profissionais.</p>
+    <p>Luan Carvalho · SQL (SQLite) · Python (pandas, matplotlib)</p>
+  </footer>
+</main>
+
+<div class="dica" id="dica" aria-hidden="true"></div>
+
+<script id="dados" type="application/json">$dados_json</script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("com-js");
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+  var LOCAIS = [
+    { nome: "Campinas", cor: "#2B45D8", traco: "", largura: 3, leg: "" },
+    { nome: "Estado de SP", cor: "#C2541B", traco: "7 5", largura: 2, leg: "tracos" },
+    { nome: "Brasil", cor: "#1E8A6E", traco: "2 4", largura: 2.2, leg: "pontos" }
+  ];
+  var NOME_ETAPA = { AI: "anos iniciais (1º ao 5º ano)", AF: "anos finais (6º ao 9º ano)", EM: "ensino médio" };
+  var estado = { etapa: "AF", rede: "Todas", periodo: "fim" };
+
+  // ---------- formatação ----------
+  function num(v, casas) {
+    if (v === null || v === undefined) return "sem dado";
+    return v.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 });
+  }
+  function sinal(v, casas) { return v === null || v === undefined ? "sem dado" : (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v), casas); }
+  function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
+  function sv(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function texto(x, y, t, cls, ancora) { var e = sv("text", { x: x, y: y, "class": cls || "g-eixo-txt", "text-anchor": ancora || "middle" }); e.textContent = t; return e; }
+
+  // rede usada para comparar locais: pública no fundamental; estadual no médio (o estado não tem "pública" no médio)
+  function redeSerie() { return estado.rede === "Todas" ? (estado.etapa === "EM" ? "Estadual" : "Pública") : estado.rede; }
+  function nomeRede() { return estado.rede === "Todas" ? "todas as escolas públicas" : "rede " + estado.rede.toLowerCase(); }
+
+  // ---------- dica flutuante (mouse, toque e teclado) ----------
+  var dica = document.getElementById("dica");
+  function mostrarDica(linhas, x, y) {
+    dica.textContent = "";
+    linhas.forEach(function (l, i) { dica.appendChild(el(i === 0 ? "b" : "div", null, l)); });
+    dica.classList.add("visivel");
+    var w = dica.offsetWidth, h = dica.offsetHeight;
+    var left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+    var top = y - h - 14; if (top < 60) top = y + 22;
+    dica.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+  }
+  function esconderDica() { dica.classList.remove("visivel"); }
+  function ligarDica(alvo, linhas) {
+    alvo.addEventListener("pointermove", function (e) { mostrarDica(linhas, e.clientX, e.clientY); });
+    alvo.addEventListener("pointerleave", esconderDica);
+    alvo.addEventListener("focus", function () { var r = alvo.getBoundingClientRect(); mostrarDica(linhas, r.left + r.width / 2, r.top); });
+    alvo.addEventListener("blur", esconderDica);
+  }
+  window.addEventListener("scroll", esconderDica, { passive: true });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") esconderDica(); });
+
+  function grupoChips(id, aoMudar) {
+    var botoes = document.getElementById(id).querySelectorAll(".chip");
+    botoes.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.disabled) return;
+        botoes.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        aoMudar(b.dataset.valor);
+      });
+    });
+    return botoes;
+  }
+
+  // ---------- assinatura: a régua da meta ----------
+  (function regua() {
+    var lista = document.getElementById("regua"), MIN = 3, MAX = 7;
+    function pos(v) { return (100 * (v - MIN) / (MAX - MIN)) + "%"; }
+    ["AI", "AF", "EM"].forEach(function (et) {
+      var rede = et === "EM" ? "Estadual" : "Pública";
+      function valor(ano, campo) {
+        var r = D.serie.find(function (s) { return s.etapa === et && s.local === "Campinas" && s.rede === rede && s.ano === ano; });
+        return r ? r[campo] : null;
+      }
+      var v19 = valor(2019, "ideb"), v25 = valor(2025, "ideb"), meta = valor(2021, "meta");
+      var li = el("li", "regua-linha");
+      var nome = el("div", "regua-nome", D.etapas[et]);
+      nome.appendChild(el("span", null, "2025: " + num(v25, 1) + " · meta: " + num(meta, 1)));
+      li.appendChild(nome);
+      var t = el("div", "regua-trilho"); t.setAttribute("aria-hidden", "true");
+      t.appendChild(el("span", "regua-eixo"));
+      for (var m = MIN; m <= MAX; m++) { var mk = el("span", "regua-marca"); mk.style.left = pos(m); mk.appendChild(el("span", null, String(m))); t.appendChild(mk); }
+      var ida = el("span", "regua-ida"); ida.style.left = pos(Math.min(v19, v25)); ida.style.width = (100 * Math.abs(v19 - v25) / (MAX - MIN)) + "%"; t.appendChild(ida);
+      var mt = el("span", "regua-meta"); mt.style.left = pos(meta); t.appendChild(mt);
+      var p19 = el("span", "regua-ponto p2019"); p19.style.left = pos(v19); t.appendChild(p19);
+      var p25 = el("span", "regua-ponto p2025"); p25.style.left = pos(v25); t.appendChild(p25);
+      // rótulos em cima: o de 2025 e o da meta; se ficarem perto, a meta vai para o outro lado
+      var r25 = el("span", "regua-rotulo r2025", num(v25, 1)); r25.style.left = pos(v25); t.appendChild(r25);
+      var rm = el("span", "regua-rotulo meta", "meta " + num(meta, 1)); rm.style.left = pos(meta);
+      if (Math.abs(meta - v25) < 0.45) { rm.style.transform = meta >= v25 ? "translateX(0.6rem)" : "translateX(calc(-100% - 0.6rem))"; r25.style.transform = meta >= v25 ? "translateX(calc(-100% - 0.3rem))" : "translateX(0.3rem)"; }
+      t.appendChild(rm);
+      li.appendChild(t);
+      li.appendChild(el("span", "so-leitor", D.etapas[et] + ": IDEB " + num(v19, 1) + " em 2019 e " + num(v25, 1) + " em 2025; meta de 2021 " + num(meta, 1) + "."));
+      lista.appendChild(li);
+    });
+  })();
+
+  // ---------- 1. série histórica (SVG com cruz que segue o mouse) ----------
+  var caixaSerie = document.getElementById("graf-serie");
+  function desenharSerie() {
+    var rede = redeSerie();
+    var titulo = document.getElementById("serie-titulo");
+    titulo.textContent = "IDEB de 2005 a 2025, " + NOME_ETAPA[estado.etapa] + ", " + (estado.rede === "Todas" ? (estado.etapa === "EM" ? "rede estadual" : "rede pública") : "rede " + estado.rede.toLowerCase());
+    caixaSerie.textContent = "";
+    var series = LOCAIS.map(function (L) {
+      return { L: L, pts: D.serie.filter(function (s) { return s.etapa === estado.etapa && s.local === L.nome && s.rede === rede && s.ideb !== null; }).sort(function (a, b) { return a.ano - b.ano; }) };
+    }).filter(function (s) { return s.pts.length; });
+    var leg = document.getElementById("serie-legenda"); leg.textContent = "";
+    var corpo = document.querySelector("#tab-serie tbody"); corpo.textContent = "";
+    var camp = series.find(function (s) { return s.L.nome === "Campinas"; });
+    if (!camp) {
+      caixaSerie.appendChild(el("p", "vazio-grafico", "Campinas não tem escola municipal nesta etapa. Escolha outra rede ou etapa."));
+      return;
+    }
+    var metas = camp.pts.filter(function (p) { return p.meta !== null; });
+    var todos = [].concat.apply([], series.map(function (s) { return s.pts.map(function (p) { return p.ideb; }); })).concat(metas.map(function (p) { return p.meta; }));
+    var ymin = Math.floor(Math.min.apply(null, todos) * 2) / 2 - 0.5, ymax = Math.ceil(Math.max.apply(null, todos) * 2) / 2;
+    var W = Math.max(caixaSerie.clientWidth, 300), estreito = W < 520;
+    var H = estreito ? 300 : 340, m = { t: 16, r: estreito ? 92 : 118, b: 30, l: 34 };
+    var x = function (a) { return m.l + (a - 2005) / 20 * (W - m.l - m.r); };
+    var y = function (v) { return m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b); };
+    var s = sv("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", tabindex: "0",
+      "aria-label": titulo.textContent + ". Use as setas para andar pelos anos; a tabela abaixo traz todos os números." });
+    s.appendChild(sv("rect", { x: x(2020), y: m.t, width: x(2022) - x(2020), height: H - m.t - m.b, "class": "g-faixa" }));
+    s.appendChild(texto(x(2021), H - m.b - 6, "pandemia", "g-eixo-txt"));
+    for (var v = Math.ceil(ymin); v <= ymax; v += (ymax - ymin > 3 ? 1 : 0.5)) {
+      s.appendChild(sv("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), "class": "g-grade" }));
+      s.appendChild(texto(m.l - 8, y(v) + 4, num(v, v % 1 ? 1 : 0), "g-eixo-txt", "end"));
+    }
+    var anosEixo = estreito ? [2005, 2013, 2021, 2025] : [2005, 2009, 2013, 2017, 2021, 2025];
+    anosEixo.forEach(function (a) { s.appendChild(texto(x(a), H - 8, String(a))); });
+    metas.forEach(function (p) { s.appendChild(sv("line", { x1: x(p.ano) - 8, x2: x(p.ano) + 8, y1: y(p.meta), y2: y(p.meta), stroke: "#18202D", "stroke-width": 3, "stroke-linecap": "round" })); });
+    var finais = [];
+    series.slice().reverse().forEach(function (sr) {
+      var d = sr.pts.map(function (p, i) { return (i ? "L" : "M") + x(p.ano).toFixed(1) + " " + y(p.ideb).toFixed(1); }).join(" ");
+      var linha = sv("path", { d: d, stroke: sr.L.cor, "stroke-width": sr.L.largura, "class": "g-linha" });
+      if (sr.L.traco) linha.setAttribute("stroke-dasharray", sr.L.traco);
+      s.appendChild(linha);
+      if (!calmo && !sr.L.traco) { var comp = linha.getTotalLength ? 2000 : 0; linha.style.setProperty("--comp", comp); linha.classList.add("g-desenho"); }
+      sr.pts.forEach(function (p) { s.appendChild(sv("circle", { cx: x(p.ano), cy: y(p.ideb), r: sr.L.nome === "Campinas" ? 4.5 : 3.5, fill: sr.L.cor, stroke: "#F7F8F5", "stroke-width": 2 })); });
+      var u = sr.pts[sr.pts.length - 1];
+      finais.push({ y: y(u.ideb), t: num(u.ideb, 1) + " " + sr.L.nome.replace("Estado de ", ""), forte: sr.L.nome === "Campinas", x: x(u.ano) });
+    });
+    // rótulos no fim das linhas sem um cobrir o outro
+    finais.sort(function (a, b) { return a.y - b.y; });
+    var ultimo = -1e9;
+    finais.forEach(function (f) { var yy = Math.max(f.y, ultimo + 16); s.appendChild(texto(f.x + 10, yy + 4, f.t, "g-rotulo" + (f.forte ? " forte" : ""), "start")); ultimo = yy; });
+    // cruz e dica
+    var guia = sv("line", { y1: m.t, y2: H - m.b, "class": "g-guia", visibility: "hidden" });
+    s.appendChild(guia);
+    var anos = camp.pts.map(function (p) { return p.ano; });
+    function linhasAno(a) {
+      var out = [String(a)];
+      series.forEach(function (sr) {
+        var p = sr.pts.find(function (q) { return q.ano === a; });
+        if (p) out.push(sr.L.nome + ": " + num(p.ideb, 1) + (sr.L.nome === "Campinas" && p.meta !== null ? " (meta " + num(p.meta, 1) + ")" : ""));
+      });
+      var c = camp.pts.find(function (q) { return q.ano === a; });
+      if (c && c.nota_padronizada !== null) out.push("Campinas: nota " + num(c.nota_padronizada, 2) + " × aprovação " + num(c.rendimento, 2));
+      return out;
+    }
+    var indice = anos.length - 1;
+    function marcar(i, cx, cy) {
+      indice = i; var a = anos[i];
+      guia.setAttribute("x1", x(a)); guia.setAttribute("x2", x(a)); guia.setAttribute("visibility", "visible");
+      var r = s.getBoundingClientRect();
+      mostrarDica(linhasAno(a), cx !== undefined ? cx : r.left + x(a) * r.width / W, cy !== undefined ? cy : r.top + y(camp.pts[i].ideb) * r.height / H);
+    }
+    function maisPerto(cx) {
+      var r = s.getBoundingClientRect(), px = (cx - r.left) * W / r.width, melhor = 0;
+      anos.forEach(function (a, i) { if (Math.abs(x(a) - px) < Math.abs(x(anos[melhor]) - px)) melhor = i; });
+      return melhor;
+    }
+    var alvo = sv("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+    s.appendChild(alvo);
+    alvo.addEventListener("pointermove", function (e) { marcar(maisPerto(e.clientX), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerdown", function (e) { marcar(maisPerto(e.clientX), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerleave", function () { guia.setAttribute("visibility", "hidden"); esconderDica(); });
+    s.addEventListener("focus", function () { if (s.matches(":focus-visible")) marcar(indice); });
+    s.addEventListener("blur", function () { guia.setAttribute("visibility", "hidden"); esconderDica(); });
+    s.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" && indice > 0) { e.preventDefault(); marcar(indice - 1); }
+      if (e.key === "ArrowRight" && indice < anos.length - 1) { e.preventDefault(); marcar(indice + 1); }
+    });
+    caixaSerie.appendChild(s);
+    // legenda (sempre presente) e tabela
+    series.forEach(function (sr) { var sp = el("span"); var i = el("i", sr.L.leg); i.style.borderColor = sr.L.cor; sp.appendChild(i); sp.appendChild(document.createTextNode(sr.L.nome)); leg.appendChild(sp); });
+    if (metas.length) { var sm = el("span"); sm.appendChild(el("i", "risco")); sm.appendChild(document.createTextNode("meta de Campinas")); leg.appendChild(sm); }
+    if (estado.rede === "Municipal") leg.appendChild(el("span", null, "O estado não tem linha de rede municipal na planilha do INEP."));
+    for (var a = 2005; a <= 2025; a += 2) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, String(a)));
+      var achar = function (nome, campo) { var sr = series.find(function (q) { return q.L.nome === nome; }); var p = sr && sr.pts.find(function (q) { return q.ano === a; }); return p ? p[campo] : null; };
+      [["Campinas", "ideb"], ["Campinas", "meta"], ["Estado de SP", "ideb"], ["Brasil", "ideb"]].forEach(function (c) { tr.appendChild(el("td", "num", c[1] === "meta" && achar(c[0], c[1]) === null ? "" : num(achar(c[0], c[1]), 1))); });
+      corpo.appendChild(tr);
+    }
+  }
+
+  // ---------- 2. metas por edição ----------
+  function desenharMeta() {
+    var redeM = estado.rede;
+    var linhas = D.metaEdicao.filter(function (r) { return r.etapa === estado.etapa && r.rede === redeM; });
+    var tit = document.getElementById("meta-titulo");
+    tit.textContent = "Escolas que bateram a própria meta, " + NOME_ETAPA[estado.etapa] + ", " + nomeRede();
+    tit.appendChild(el("span", null, "Parte das escolas com meta e IDEB naquele ano, em %. Passe o mouse ou toque numa coluna."));
+    var lista = document.getElementById("graf-meta"), eixo = document.getElementById("eixo-meta"), fim = document.getElementById("meta-final");
+    lista.textContent = ""; eixo.textContent = ""; fim.textContent = "";
+    if (!linhas.length) { lista.appendChild(el("li", "vazio-grafico", "Sem escolas desta rede nesta etapa.")); }
+    var cheias = [];
+    linhas.forEach(function (r) {
+      var li = el("li", "coluna"); li.tabIndex = 0;
+      var c = el("span", "coluna-cheia" + (r.pct_atingiu < 50 ? " fraca" : ""));
+      c.style.transform = "scaleY(" + Math.max(r.pct_atingiu / 100, 0.004) + ")";
+      var v = el("span", "coluna-valor", num(r.pct_atingiu, 0) + "%"); v.style.bottom = "calc(" + r.pct_atingiu + "% + 4px)";
+      c.setAttribute("aria-hidden", "true"); v.setAttribute("aria-hidden", "true");
+      li.appendChild(c); li.appendChild(v);
+      var linhasDica = [String(r.ano), num(r.pct_atingiu, 1) + "% bateram a meta", r.atingiram + " de " + r.escolas_com_meta + " escolas"];
+      li.appendChild(el("span", "so-leitor", linhasDica.join(". ")));
+      ligarDica(li, linhasDica);
+      lista.appendChild(li); cheias.push(c);
+      eixo.appendChild(el("li", null, String(r.ano)));
+    });
+    if (!calmo) {
+      cheias.forEach(function (c) { c.dataset.f = c.style.transform; c.style.transform = "scaleY(0)"; });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { cheias.forEach(function (c, i) { c.style.transitionDelay = (i * 40) + "ms"; c.style.transform = c.dataset.f; }); }); });
+    }
+    var f = D.metaFinal.find(function (r) { return r.etapa === estado.etapa && r.rede === redeM; });
+    if (f) {
+      fim.appendChild(el("span", "grande", num(f.pct_chegou, 1) + "%"));
+      var p = el("p");
+      p.appendChild(el("strong", null, "Em 2025, já estavam na meta de 2021: "));
+      p.appendChild(document.createTextNode(f.chegaram_a_meta_2021 + " de " + f.escolas + " escolas. Em média, as escolas estão " + (f.distancia_media < 0 ? num(-f.distancia_media, 2) + " ponto abaixo" : num(f.distancia_media, 2) + " ponto acima") + " dessa meta."));
+      fim.appendChild(p);
+    }
+  }
+
+  // ---------- 3. aprendizado x fluxo ----------
+  function desenharDecomp() {
+    var per = estado.periodo === "fim" ? "2019-2025" : null;
+    var linhas = D.decomposicao.filter(function (r) { return r.etapa === estado.etapa && (per ? r.periodo === per : r.periodo !== "2019-2025"); });
+    var rotPer = linhas.length ? linhas[0].periodo.replace("-", " a ") : "";
+    var tit = document.getElementById("decomp-titulo"); tit.textContent = "De onde veio a variação do IDEB, " + rotPer + ", " + NOME_ETAPA[estado.etapa];
+    tit.appendChild(el("span", null, (estado.etapa === "EM" ? "Rede estadual" : "Rede pública") + ", em pontos de IDEB. Este gráfico não muda com o filtro de rede."));
+    var lim = 0.1;
+    linhas.forEach(function (r) { var pos = Math.max(r.parte_aprendizado, 0) + Math.max(r.parte_fluxo, 0), neg = Math.min(r.parte_aprendizado, 0) + Math.min(r.parte_fluxo, 0); lim = Math.max(lim, pos, -neg); });
+    var esq = linhas.some(function (r) { return r.parte_aprendizado < 0 || r.parte_fluxo < 0; }) ? lim : 0;
+    var total = esq + lim;
+    function px(v) { return 100 * (v + esq) / total; }
+    var lista = document.getElementById("graf-decomp"); lista.textContent = "";
+    linhas.forEach(function (r) {
+      var li = el("li"); li.tabIndex = 0;
+      li.appendChild(el("span", "d-nome", r.local));
+      var t = el("span", "d-trilho"); t.setAttribute("aria-hidden", "true");
+      var pos = 0, neg = 0;
+      [["parte_aprendizado", "var(--cobalto)"], ["parte_fluxo", "var(--fluxo)"]].forEach(function (c, i) {
+        var v = r[c[0]]; if (Math.abs(v) < 0.005) return;
+        var ini = v >= 0 ? pos : neg + v;
+        var b = el("span", "d-parte"); b.style.left = px(ini) + "%"; b.style.width = (100 * Math.abs(v) / total) + "%"; b.style.background = c[1];
+        b.style.setProperty("--origem", v >= 0 ? "left" : "right"); b.style.animationDelay = (i * 120) + "ms";
+        b.style.boxShadow = "0 0 0 1px var(--folha)";
+        if (v >= 0) pos += v; else neg += v;
+        t.appendChild(b);
+      });
+      var z = el("span", "d-zero"); z.style.left = px(0) + "%"; t.appendChild(z);
+      li.appendChild(t);
+      li.appendChild(el("span", "d-total", sinal(r.variacao_ideb, 2)));
+      var dl = [r.local + ", " + rotPer, "Variação do IDEB: " + sinal(r.variacao_ideb, 2), "Aprendizado: " + sinal(r.parte_aprendizado, 2) + " (nota de " + num(r.n_inicio, 2) + " para " + num(r.n_fim, 2) + ")", "Fluxo: " + sinal(r.parte_fluxo, 2) + " (aprovação de " + num(100 * r.p_inicio, 1) + "% para " + num(100 * r.p_fim, 1) + "%)"];
+      li.appendChild(el("span", "so-leitor", dl.join(". ")));
+      ligarDica(li, dl);
+      lista.appendChild(li);
+    });
+    var eixo = document.getElementById("decomp-eixo"); eixo.textContent = "";
+    eixo.appendChild(el("span", null, esq ? sinal(-esq, 1) : "0")); eixo.appendChild(el("span", null, sinal(lim, 1)));
+    var c = linhas.find(function (r) { return r.local === "Campinas"; });
+    var det = document.getElementById("decomp-detalhe"); det.textContent = "";
+    if (c) {
+      det.appendChild(el("strong", null, "Campinas: "));
+      det.appendChild(document.createTextNode("a nota padronizada foi de " + num(c.n_inicio, 2) + " para " + num(c.n_fim, 2) + " e a aprovação de " + num(100 * c.p_inicio, 1) + "% para " + num(100 * c.p_fim, 1) + "%. As duas partes somam a variação do IDEB sem arredondar (" + sinal(c.variacao_ideb, 2) + ")."));
+    }
+  }
+
+  // ---------- 4. dispersão: cada escola ----------
+  var caixaDisp = document.getElementById("graf-disp");
+  var COR_REDE = { Estadual: "#2B45D8", Municipal: "#C2541B", Federal: "#1E8A6E" };
+  function escolasFiltradas() {
+    return D.escolas.filter(function (e) { return e.etapa === estado.etapa && (estado.rede === "Todas" || e.rede === estado.rede); });
+  }
+  function desenharDisp() {
+    var pts = escolasFiltradas().filter(function (e) { return e.n_2025 !== null && e.p_2025 !== null; });
+    var tit = document.getElementById("disp-titulo"); tit.textContent = "Cada escola em 2025, " + NOME_ETAPA[estado.etapa] + ", " + nomeRede() + " · " + pts.length + " escolas";
+    tit.appendChild(el("span", null, "Quanto mais para a direita, mais aprova; quanto mais alto, mais aprende. Passe o mouse ou toque num ponto."));
+    caixaDisp.textContent = "";
+    var leg = document.getElementById("disp-legenda"); leg.textContent = "";
+    if (!pts.length) { caixaDisp.appendChild(el("p", "vazio-grafico", "Nenhuma escola desta rede nesta etapa.")); desenharEstat(); return; }
+    var W = Math.max(caixaDisp.clientWidth, 300), H = W < 520 ? 300 : 340, m = { t: 12, r: 12, b: 42, l: 40 };
+    var xs = pts.map(function (e) { return 100 * e.p_2025; }), ys = pts.map(function (e) { return e.n_2025; });
+    var x0 = Math.floor(Math.min.apply(null, xs) / 2) * 2, x1 = 100;
+    var y0 = Math.floor(Math.min.apply(null, ys) * 2) / 2, y1 = Math.ceil(Math.max.apply(null, ys) * 2) / 2;
+    var x = function (v) { return m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r); };
+    var y = function (v) { return m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b); };
+    var s = sv("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": tit.firstChild.textContent + ". Os mesmos dados estão na tabela de escolas." });
+    var passoX = (x1 - x0) > 10 ? 4 : 2;
+    for (var vx = x0; vx <= x1; vx += passoX) { s.appendChild(sv("line", { x1: x(vx), x2: x(vx), y1: m.t, y2: H - m.b, "class": "g-grade" })); s.appendChild(texto(x(vx), H - m.b + 16, num(vx) + "%")); }
+    for (var vy = Math.ceil(y0); vy <= y1; vy++) { s.appendChild(sv("line", { x1: m.l, x2: W - m.r, y1: y(vy), y2: y(vy), "class": "g-grade" })); s.appendChild(texto(m.l - 8, y(vy) + 4, String(vy), "g-eixo-txt", "end")); }
+    s.appendChild(texto((m.l + W - m.r) / 2, H - 4, "aprovação (P)"));
+    var ty = texto(12, (m.t + H - m.b) / 2, "nota do SAEB (N)"); ty.setAttribute("transform", "rotate(-90 12 " + (m.t + H - m.b) / 2 + ")"); s.appendChild(ty);
+    pts.forEach(function (e, i) {
+      var g = sv("g", {});
+      var c = sv("circle", { cx: x(100 * e.p_2025), cy: y(e.n_2025), r: 5, fill: COR_REDE[e.rede] || "#475163", stroke: "#F7F8F5", "stroke-width": 1.5, opacity: 0.88 });
+      if (!calmo) { c.style.opacity = 0; c.style.transition = "opacity 400ms " + Math.min(i * 6, 500) + "ms"; requestAnimationFrame(function () { requestAnimationFrame(function () { c.style.opacity = ""; }); }); }
+      var hit = sv("circle", { cx: x(100 * e.p_2025), cy: y(e.n_2025), r: 11, fill: "transparent" });
+      var linhas = [e.escola, "Rede " + e.rede.toLowerCase() + " · IDEB 2025: " + num(e.ideb_2025, 1), "Nota " + num(e.n_2025, 2) + " · aprovação " + num(100 * e.p_2025, 1) + "%"];
+      hit.addEventListener("pointermove", function (ev) { c.setAttribute("r", 7); mostrarDica(linhas, ev.clientX, ev.clientY); });
+      hit.addEventListener("pointerdown", function (ev) { mostrarDica(linhas, ev.clientX, ev.clientY); });
+      hit.addEventListener("pointerleave", function () { c.setAttribute("r", 5); esconderDica(); });
+      g.appendChild(c); g.appendChild(hit); s.appendChild(g);
+    });
+    caixaDisp.appendChild(s);
+    var redes = {}; pts.forEach(function (e) { redes[e.rede] = (redes[e.rede] || 0) + 1; });
+    Object.keys(redes).forEach(function (r) { var sp = el("span"); var i = el("i", "bolinha"); i.style.background = COR_REDE[r]; sp.appendChild(i); sp.appendChild(document.createTextNode(r + " (" + redes[r] + ")")); leg.appendChild(sp); });
+    desenharEstat();
+  }
+  function desenharEstat() {
+    var e = D.estatistica.find(function (r) { return r.etapa === estado.etapa; });
+    var ul = document.getElementById("estat"); ul.textContent = "";
+    if (!e) return;
+    [[num(e.r2_ideb_nota_pct, 0) + "%", "da diferença de IDEB entre escolas acompanha a nota (r² de Pearson)"],
+     [num(e.r2_ideb_aprovacao_pct, 0) + "%", "acompanha a aprovação"],
+     [num(e.pct_aprovacao_95_ou_mais, 1) + "%", "das escolas aprovam 95% ou mais"],
+     [num(e.r_variacao_ideb_nota, 2), "correlação entre a variação do IDEB e a da nota, 2019 a 2025 (" + e.escolas_2019_2025 + " escolas; 95%: " + e.ic95_variacao_nota.replace(/\./g, ",") + ")"]
+    ].forEach(function (c) { var li = el("li"); li.appendChild(el("b", null, c[0])); li.appendChild(el("span", null, c[1])); ul.appendChild(li); });
+    var nota = el("li"); nota.appendChild(el("b", null, "Todas as redes"));
+    nota.appendChild(el("span", null, "Os números desta linha usam todas as escolas públicas da etapa, qualquer que seja o filtro de rede."));
+    ul.appendChild(nota);
+  }
+
+  // ---------- 5. tabela de escolas ----------
+  var tab = document.getElementById("tab-esc"), ordem = { campo: "variacao", asc: false }, busca = document.getElementById("busca");
+  D.escolas.forEach(function (e) {
+    e.variacao = e.ideb_2019 !== null && e.ideb_2025 !== null ? Math.round((e.ideb_2025 - e.ideb_2019) * 10) / 10 : null;
+    e.distancia = e.meta_2021 !== null && e.ideb_2025 !== null ? Math.round((e.ideb_2025 - e.meta_2021) * 10) / 10 : null;
+    e.chave = e.escola.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  });
+  function ordenar(lista) {
+    var c = ordem.campo, s = ordem.asc ? 1 : -1;
+    return lista.slice().sort(function (a, b) {
+      var u = a[c], v = b[c];
+      if (u === null) return 1; if (v === null) return -1;
+      return (typeof u === "string" ? u.localeCompare(v, "pt-BR") : u - v) * s;
+    });
+  }
+  function desenharTabela() {
+    var termo = busca.value.trim().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    var base = escolasFiltradas();
+    var lista = base.filter(function (e) { return !termo || e.chave.indexOf(termo) >= 0; });
+    var corpo = tab.tBodies[0]; corpo.textContent = "";
+    var cont = document.getElementById("contagem"); cont.textContent = "";
+    cont.appendChild(el("strong", null, lista.length + " de " + base.length));
+    cont.appendChild(document.createTextNode(" escolas, " + NOME_ETAPA[estado.etapa] + ", " + nomeRede()));
+    if (!lista.length) {
+      var tr0 = el("tr"), td0 = el("td", "vazio", termo ? "Nenhuma escola com esse nome nesta etapa e rede. Confira o filtro lá em cima ou apague a busca." : "Nenhuma escola desta rede nesta etapa.");
+      td0.colSpan = 8; tr0.appendChild(td0); corpo.appendChild(tr0);
+    }
+    ordenar(lista).forEach(function (e) {
+      var tr = el("tr");
+      var tn = el("td", "nome", e.escola); tn.appendChild(el("small", null, "Rede " + e.rede.toLowerCase())); tr.appendChild(tn);
+      ["ideb_2019", "ideb_2021", "ideb_2023", "ideb_2025"].forEach(function (c) { tr.appendChild(el("td", "num", num(e[c], 1))); });
+      tr.appendChild(el("td", "num", sinal(e.variacao, 1)));
+      tr.appendChild(el("td", "num", e.meta_2021 === null ? "sem meta" : num(e.meta_2021, 1)));
+      var td = el("td");
+      if (e.distancia === null) td.textContent = e.meta_2021 === null ? "sem meta" : "sem dado";
+      else td.appendChild(el("span", "selo " + (e.distancia >= 0 ? "sim" : "nao"), e.distancia >= 0 ? "na meta" : "faltam " + num(-e.distancia, 1)));
+      tr.appendChild(td);
+      corpo.appendChild(tr);
+    });
+    tab.querySelectorAll("th[data-campo]").forEach(function (th) {
+      var ativo = th.dataset.campo === ordem.campo;
+      if (ativo) th.setAttribute("aria-sort", ordem.asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+      th.querySelector(".seta").textContent = ativo ? (ordem.asc ? "▲" : "▼") : "";
+    });
+  }
+  tab.querySelectorAll("th[data-campo]").forEach(function (th) {
+    th.querySelector("button").addEventListener("click", function () {
+      var c = th.dataset.campo;
+      if (ordem.campo === c) ordem.asc = !ordem.asc; else { ordem.campo = c; ordem.asc = th.dataset.tipo === "texto"; }
+      desenharTabela();
+    });
+  });
+  busca.addEventListener("input", desenharTabela);
+
+  // ---------- filtro geral ----------
+  var chipsRede = document.getElementById("f-rede").querySelectorAll(".chip");
+  function tudo() {
+    // não há escola municipal no ensino médio em Campinas: o botão fica desligado
+    chipsRede.forEach(function (b) { b.disabled = estado.etapa === "EM" && b.dataset.valor === "Municipal"; });
+    if (estado.etapa === "EM" && estado.rede === "Municipal") {
+      estado.rede = "Todas";
+      chipsRede.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.valor === "Todas" ? "true" : "false"); });
+    }
+    document.getElementById("filtro-resumo").textContent = "Mostrando " + NOME_ETAPA[estado.etapa] + ", " + nomeRede() + ". O filtro vale para os gráficos e a tabela abaixo.";
+    desenharSerie(); desenharMeta(); desenharDecomp(); desenharDisp(); desenharTabela();
+  }
+  grupoChips("f-etapa", function (v) { estado.etapa = v; tudo(); });
+  grupoChips("f-rede", function (v) { estado.rede = v; tudo(); });
+  grupoChips("f-periodo", function (v) { estado.periodo = v; desenharDecomp(); });
+  var largura = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (Math.abs(window.innerWidth - largura) < 40) return;
+    largura = window.innerWidth; desenharSerie(); desenharDisp();
+  });
+  tudo();
+})();
+</script>
+</body>
+</html>

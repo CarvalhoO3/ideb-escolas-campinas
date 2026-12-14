@@ -1,0 +1,6 @@
+# planilhas baixadas do INEP e o banco SQLite montado a partir delas (grandes)
+dados/
+__pycache__/
+.venv/
+linkedin.txt
+prints-v2/
