@@ -1,4 +1,4 @@
-# Escolas municipais de Campinas perderam 0,35 ponto de IDEB pela nota do SAEB entre 2019 e 2025
+# Escolas municipais de anos iniciais de Campinas perderam, em média, 0,35 ponto de IDEB pela nota do SAEB entre 2019 e 2025
 
 Português | [English](README.en.md)
 
@@ -47,7 +47,7 @@ FROM partes;
 
 O trecho está encurtado (o arquivo arredonda as colunas e traz N e P dos dois anos). Só entram escolas com N e P publicados em 2019 e em 2025. A média de cada grupo e o intervalo de 95% saem no Python, com 5.000 reamostragens das escolas (bootstrap). O valor-p vem de um teste de troca de sinal: se a mudança média fosse zero, cada escola teria a mesma chance de ter subido ou caído o tanto que mudou. Os resultados ficam em [`resultados/11_nota_ou_aprovacao.csv`](resultados/11_nota_ou_aprovacao.csv).
 
-Nas municipais de anos iniciais, 24 das 32 escolas (75,0%) perderam IDEB pela nota. Nas municipais de anos finais foram 17 de 21 (81,0%). A aprovação dessas escolas subiu um pouco nos anos iniciais (+0,07 ponto, intervalo de 0,03 a 0,10), longe de compensar a nota.
+Nas municipais de anos iniciais, 24 das 32 escolas (75,0%) perderam IDEB pela nota. Nas municipais de anos finais foram 17 de 21 (81,0%). Nos anos iniciais, a parte da aprovação somou +0,07 ponto de IDEB nessas escolas (intervalo de 0,03 a 0,10), longe de compensar a nota.
 
 ## A distância entre as redes cresceu
 
@@ -57,7 +57,7 @@ Comparar a escola com ela mesma tira da conta o que não mudou nela em seis anos
 
 ## A cidade como um todo
 
-Somando as escolas, o retrato da rede pública confirma o das escolas. Em 2025 o IDEB ficou abaixo do de 2019 nas três etapas: 6,4 contra 6,5 nos anos iniciais, 5,0 contra 5,2 nos anos finais e 4,3 contra 4,4 no ensino médio. Nos anos finais, a aprovação foi de 95,8% para 95,9% e a nota tirou 0,21 ponto do IDEB ([`sql/04_decomposicao.sql`](sql/04_decomposicao.sql)). No 9º ano, a média de matemática na escala SAEB caiu de 263,3 para 255,4.
+Somando as escolas, o retrato da rede pública confirma o das escolas. Em 2025, o IDEB da rede pública de Campinas ficou abaixo do de 2019 nos anos iniciais (6,4 contra 6,5) e nos anos finais (5,0 contra 5,2), e igual no ensino médio (4,4 contra 4,4). Nos anos finais, a aprovação foi de 95,8% para 95,9% e a nota tirou 0,21 ponto do IDEB ([`sql/04_decomposicao.sql`](sql/04_decomposicao.sql)). No 9º ano, a média de matemática na escala SAEB caiu de 263,3 para 255,4.
 
 O Brasil subiu no mesmo período, puxado pela aprovação nos anos finais e no ensino médio. Campinas já não tem essa saída: 97,0% das escolas de anos iniciais e 73,1% das de anos finais aprovam 95% ou mais dos alunos.
 
@@ -67,7 +67,7 @@ A consulta [`sql/05_variacao_por_edicao.sql`](sql/05_variacao_por_edicao.sql) us
 
 ## Até onde esses números vão
 
-A média é por escola, sem peso pelo número de alunos. Por isso a perda média pela nota nas escolas de anos finais (0,15 ponto) é menor que a da rede inteira (0,21), que pesa mais as escolas grandes. Uso cada número para a sua pergunta: a média por escola para dizer em que escolas olhar, a conta da rede para falar da cidade.
+A média é por escola, sem peso pelo número de alunos. Nos anos finais, a perda média pela nota por escola (0,15 ponto, 106 escolas com IDEB em 2019 e em 2025) é menor que a da rede inteira (0,21). Os dois números não usam o mesmo grupo: a média por escola fica só com as escolas que têm IDEB nos dois anos, e a conta da rede é a do INEP para a cidade inteira. Uma explicação provável é que a conta da rede pesa mais as escolas grandes, mas sem o número de alunos de cada escola não consegui testar. Uso cada número para a sua pergunta: a média por escola para dizer em que escolas olhar, a conta da rede para falar da cidade.
 
 Escola sem participação suficiente no SAEB fica sem IDEB naquele ano e sai da comparação. Se a turma que fez a prova em 2025 era diferente da de 2019, a nota muda por isso também, e as planilhas não permitem separar esse efeito.
 
@@ -75,7 +75,7 @@ As escolas municipais são poucas (32 nos anos iniciais e 21 nos anos finais). O
 
 2021 teve aprovação mais flexível e menos alunos na prova, por causa da pandemia. As comparações principais usam 2019 e 2025.
 
-No ensino médio, as planilhas não trazem escola municipal de Campinas com IDEB, e a planilha do estado não tem a linha "Pública". A comparação dessa etapa usa a rede estadual.
+No ensino médio, as planilhas não trazem escola municipal de Campinas com IDEB, e a planilha do estado não tem a linha "Pública". Por isso a comparação de Campinas com o estado e o Brasil nessa etapa usa a rede estadual. Os números de 2019 e 2025 da rede pública da cidade, mais acima, saem da linha "Pública", que existe na planilha de Campinas.
 
 ## Como eu cheguei aqui
 

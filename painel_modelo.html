@@ -406,7 +406,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
   </section>
 
   <section class="topo" aria-labelledby="regua-titulo">
-    <p class="lide">E a meta? Em 2025 o IDEB da rede pública ficou abaixo do de 2019 nas três etapas, e <span class="grifo">só $AF_todas_pct_meta% das escolas de anos finais chegaram à meta</span> que o INEP tinha marcado para 2021.</p>
+    <p class="lide">E a meta? Em 2025 o IDEB da rede pública $pub_2019_2025. <span class="grifo">Só $AF_todas_pct_meta% das escolas de anos finais chegaram à meta</span> que o INEP tinha marcado para 2021.</p>
 
     <div class="regua so-com-js" role="group" aria-labelledby="regua-titulo">
       <h2 id="regua-titulo">Onde a rede pública está, e onde devia estar</h2>
@@ -449,7 +449,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
     <div class="secao-cabeca">
       <span class="num">Questão 1</span>
       <h2 id="s1">A melhora parou?</h2>
-      <p class="resposta">Parou em 2019. Em 2025 a rede pública teve $AI_campinas nos anos iniciais (era $AI_2019), $AF_campinas nos anos finais (era $AF_2019) e $EM_campinas no ensino médio (era $EM_2019).</p>
+      <p class="resposta">Na rede pública de Campinas, $pub_depois_2019. Em 2025 ela teve $AI_pub_2025 nos anos iniciais (era $AI_pub_2019), $AF_pub_2025 nos anos finais (era $AF_pub_2019) e $EM_pub_2025 no ensino médio (era $EM_pub_2019). O ponto mais alto $pico_2021 foi em 2021, edição da pandemia, com aprovação mais flexível.</p>
       <p class="apoio">Em 2005, Campinas tinha $AI_campinas_2005 nos anos iniciais e o estado $AI_sp_2005. Em 2025, a cidade tem $AI_campinas e o estado $AI_sp. A meta só bateu em $AF_edicoes_batida de $AF_edicoes_meta edições nos anos finais, a última em $AF_ultima_batida.</p>
     </div>
     <div class="painel">
@@ -595,7 +595,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
         <div><dt>Conta do IDEB</dt><dd>IDEB = nota padronizada do SAEB (N, de 0 a 10) vezes o indicador de aprovação (P, de 0 a 1). A variação foi separada em duas partes que somam o total: aprendizado = (N final menos N inicial) vezes P inicial; fluxo = (P final menos P inicial) vezes N final.</dd></div>
         <div><dt>Comparação</dt><dd>Campinas, estado e Brasil comparados na rede pública. No ensino médio, a planilha do estado não tem a linha "pública", então a comparação usa a rede estadual.</dd></div>
         <div><dt>Estatística</dt><dd>Correlação de Pearson entre escolas, com intervalo de 95% por reamostragem (5.000 sorteios) e valor-p por permutação, com semente fixa. A diferença entre redes estadual e municipal usa o mesmo método.</dd></div>
-        <div><dt>Comparação justa</dt><dd>A resposta do quadro no topo compara cada escola com ela mesma, de 2019 para 2025 (consulta 10_decomposicao_por_escola.sql). Assim o que é fixo da escola, como bairro e público atendido, sai da conta. A média é por escola, sem peso pelo número de alunos. O intervalo de 95% vem de 5.000 reamostragens das escolas e o valor-p de um teste de troca de sinal.</dd></div>
+        <div><dt>Comparação justa</dt><dd>A resposta do quadro no topo compara cada escola com ela mesma, de 2019 para 2025 (consulta 10_decomposicao_por_escola.sql). Assim o que é fixo da escola, como bairro e prédio, sai da conta. A média é por escola, sem peso pelo número de alunos. O intervalo de 95% vem de 5.000 reamostragens das escolas e o valor-p de um teste de troca de sinal.</dd></div>
         <div><dt>Limites</dt><dd>As metas existem só até 2021. 2021 foi a edição da pandemia, com aprovação mais flexível e menos alunos na prova. Escola sem participação suficiente no SAEB fica sem IDEB e sai da comparação. Mudanças no grupo de alunos que fez a prova também mexem na nota, e estes dados não mostram isso.</dd></div>
       </dl>
       <div class="acoes">

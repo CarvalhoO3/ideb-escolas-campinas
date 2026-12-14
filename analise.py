@@ -363,7 +363,7 @@ def nota_ou_aprovacao(r):
     perdeu IDEB pela nota ou pela aprovação? Usa a decomposição por escola da
     consulta 10 (cada escola comparada com ela mesma). Também compara a parte da
     nota entre escolas estaduais e municipais: como é variação dentro da escola,
-    o que é fixo de cada escola (bairro, prédio, público) sai da conta."""
+    o que é fixo de cada escola (bairro, prédio) sai da conta."""
     dec = r["10_decomposicao_por_escola"]
     linhas, redes = [], []
     for etapa in ETAPAS:
@@ -483,7 +483,7 @@ def grafico_serie(serie):
         ax.set_axisbelow(True)
     eixos[0].set_ylabel("IDEB (0 a 10)")
     eixos[0].legend(loc="upper left", fontsize=9, frameon=False)
-    fig.suptitle("Desde 2019, o IDEB da rede pública de Campinas parou de subir nas três etapas",
+    fig.suptitle("Em 2023 e 2025, o IDEB de Campinas não passou do de 2019 em nenhuma etapa",
                  x=0.01, ha="left", fontsize=14, fontweight="bold", y=1.03)
     fig.tight_layout()
     salvar(fig, "serie_ideb.png")
@@ -725,7 +725,34 @@ def calcular_numeros(r):
     me = r["02_meta_por_edicao"]
     for ano in (2015, 2021):
         t[f"AI_todas_{ano}_pct"] = br(me[(me["etapa"] == "AI") & (me["rede"] == "Todas") & (me["ano"] == ano)]["pct_atingiu"].iloc[0])
-    t["etapas_abaixo_2019"] = str(int((vg["variacao_2019_2025"] < 0).sum()))
+    # a própria rede pública de Campinas: a planilha da cidade tem a linha "Pública" nas três
+    # etapas (só a do estado não tem no ensino médio, por isso a comparação entre locais usa a estadual)
+    pub = r["01_serie_historica"]
+    pub = pub[(pub["local"] == "Campinas") & (pub["rede"] == "Pública")].dropna(subset=["ideb"])
+
+    def ideb_pub(etapa, ano):
+        return pub[(pub["etapa"] == etapa) & (pub["ano"] == ano)]["ideb"].iloc[0]
+
+    def nas(etapas):
+        return " e ".join(("no " if e == "EM" else "nos ") + NOME_CURTO[e].lower() for e in etapas)
+
+    abaixo, igual, acima, passou = [], [], [], []
+    for e in ETAPAS:
+        t[f"{e}_pub_2019"] = br(ideb_pub(e, 2019))
+        t[f"{e}_pub_2025"] = br(ideb_pub(e, 2025))
+        dif = round(ideb_pub(e, 2025) - ideb_pub(e, 2019), 1)
+        (abaixo if dif < 0 else igual if dif == 0 else acima).append(e)
+        if max(ideb_pub(e, 2023), ideb_pub(e, 2025)) > ideb_pub(e, 2019):
+            passou.append(e)
+    t["etapas_abaixo_2019"] = str(len(abaixo))
+    partes = ([f"ficou abaixo do de 2019 {nas(abaixo)}"] if abaixo else []) \
+        + ([f"igual {nas(igual)}"] if igual else []) + ([f"acima {nas(acima)}"] if acima else [])
+    t["pub_2019_2025"] = ", e ".join(partes)
+    t["pub_depois_2019"] = ("em 2023 e 2025, nenhuma etapa passou do IDEB de 2019" if not passou
+                            else f"em 2023 ou 2025, o IDEB passou do de 2019 {nas(passou)}")
+    pico = [e for e in ETAPAS if pub.loc[pub["etapa"] == e].sort_values("ano")
+            .loc[lambda d: d["ideb"] == d["ideb"].max(), "ano"].iloc[0] == 2021]
+    t["pico_2021"] = nas(pico)
     t["AF_dec_apr_abs"] = br(abs(dec_campinas("AF", "2019-2025")["parte_aprendizado"]), 2)
     # frases que dependem do sinal dos números: escritas a partir deles, não fixas
     n_caiu = [e for e in ETAPAS if dec_campinas(e, "2019-2025")["n_fim"] < dec_campinas(e, "2019-2025")["n_inicio"]]
@@ -786,10 +813,13 @@ def calcular_numeros(r):
         f"{t['AI_edicoes_meta']} edições nos anos iniciais (a última em {t['AI_ultima_batida']}) e em "
         f"{t['AF_edicoes_batida']} de {t['AF_edicoes_meta']} nos anos finais (a última em {t['AF_ultima_batida']}). "
         f"No ensino médio, que só tem meta em 2019 e 2021, bateu em {t['EM_edicoes_batida']} de {t['EM_edicoes_meta']}.",
-        f"Melhora travada: em 2025 o IDEB da rede pública ficou abaixo do de 2019 nas três etapas: "
-        f"{t['AI_campinas']} contra {t['AI_2019']} nos anos iniciais, {t['AF_campinas']} contra {t['AF_2019']} "
-        f"nos anos finais e {t['EM_campinas']} contra {t['EM_2019']} no ensino médio. O estado de SP teve "
-        f"{t['AI_sp']}, {t['AF_sp']} e {t['EM_sp']}, e o Brasil {t['AI_brasil']}, {t['AF_brasil']} e {t['EM_brasil']}. "
+        f"Melhora travada: em 2025 o IDEB da rede pública de Campinas {t['pub_2019_2025']}: "
+        f"{t['AI_pub_2025']} contra {t['AI_pub_2019']} nos anos iniciais, {t['AF_pub_2025']} contra "
+        f"{t['AF_pub_2019']} nos anos finais e {t['EM_pub_2025']} contra {t['EM_pub_2019']} no ensino médio. "
+        f"Na comparação com o estado e o Brasil (no ensino médio, rede estadual, porque a planilha do estado "
+        f"não tem a linha pública), Campinas teve {t['AI_campinas']}, {t['AF_campinas']} e {t['EM_campinas']}, "
+        f"o estado de SP {t['AI_sp']}, {t['AF_sp']} e {t['EM_sp']}, e o Brasil {t['AI_brasil']}, "
+        f"{t['AF_brasil']} e {t['EM_brasil']}. "
         f"Em 2005, Campinas tinha {t['AI_campinas_2005']} nos anos iniciais e o estado {t['AI_sp_2005']}: "
         f"{t['AI_virada']}.",
         f"Escolas na meta: o INEP não fixou metas para 2023 e 2025. Usando a meta final do ciclo (a de 2021) "

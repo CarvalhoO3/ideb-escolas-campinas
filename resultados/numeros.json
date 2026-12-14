@@ -155,7 +155,16 @@
     "escolas_total": "212",
     "AI_todas_2015_pct": "82,7",
     "AI_todas_2021_pct": "13,6",
-    "etapas_abaixo_2019": "3",
+    "AI_pub_2019": "6,5",
+    "AI_pub_2025": "6,4",
+    "AF_pub_2019": "5,2",
+    "AF_pub_2025": "5,0",
+    "EM_pub_2019": "4,4",
+    "EM_pub_2025": "4,4",
+    "etapas_abaixo_2019": "2",
+    "pub_2019_2025": "ficou abaixo do de 2019 nos anos iniciais e nos anos finais, e igual no ensino médio",
+    "pub_depois_2019": "em 2023 e 2025, nenhuma etapa passou do IDEB de 2019",
+    "pico_2021": "nos anos finais e no ensino médio",
     "AF_dec_apr_abs": "0,21",
     "nota_caiu_em": "nas três etapas",
     "brasil_puxado_fluxo": "anos finais e ensino médio",
@@ -253,14 +262,14 @@
       "texto": "das escolas municipais de anos iniciais na meta (estaduais: 57,4%)"
     },
     {
-      "numero": "3 de 3",
+      "numero": "2 de 3",
       "texto": "etapas da rede pública com IDEB 2025 abaixo do de 2019"
     }
   ],
   "conclusoes": [
     "Pergunta principal: de 2019 a 2025, cada escola pública comparada com ela mesma, a escola municipal de anos iniciais perdeu em média 0,35 ponto de IDEB pela nota do SAEB (intervalo de 95%: 0,20 a 0,50; 32 escolas), e a de anos finais 0,37 (0,19 a 0,55; 21 escolas). A estadual de anos iniciais ficou em 0,13 (0,00 a 0,27). A parte da aprovação foi pequena em todos os grupos (entre 0,00 e 0,08 ponto).",
     "Meta: a rede pública de Campinas só bateu a meta do IDEB em 2 de 8 edições nos anos iniciais (a última em 2017) e em 2 de 8 nos anos finais (a última em 2009). No ensino médio, que só tem meta em 2019 e 2021, bateu em 2 de 2.",
-    "Melhora travada: em 2025 o IDEB da rede pública ficou abaixo do de 2019 nas três etapas: 6,4 contra 6,5 nos anos iniciais, 5,0 contra 5,2 nos anos finais e 4,3 contra 4,4 no ensino médio. O estado de SP teve 6,5, 5,2 e 4,3, e o Brasil 6,1, 5,0 e 4,3. Em 2005, Campinas tinha 5,0 nos anos iniciais e o estado 4,5: a cidade começou na frente e hoje está um pouco abaixo (6,4 contra 6,5).",
+    "Melhora travada: em 2025 o IDEB da rede pública de Campinas ficou abaixo do de 2019 nos anos iniciais e nos anos finais, e igual no ensino médio: 6,4 contra 6,5 nos anos iniciais, 5,0 contra 5,2 nos anos finais e 4,4 contra 4,4 no ensino médio. Na comparação com o estado e o Brasil (no ensino médio, rede estadual, porque a planilha do estado não tem a linha pública), Campinas teve 6,4, 5,0 e 4,3, o estado de SP 6,5, 5,2 e 4,3, e o Brasil 6,1, 5,0 e 4,3. Em 2005, Campinas tinha 5,0 nos anos iniciais e o estado 4,5: a cidade começou na frente e hoje está um pouco abaixo (6,4 contra 6,5).",
     "Escolas na meta: o INEP não fixou metas para 2023 e 2025. Usando a meta final do ciclo (a de 2021) como régua, só 14,5% das 117 escolas públicas de anos finais tinham chegado a ela em 2025. Nos anos iniciais foram 46,3%: 57,4% das estaduais e 12,1% das municipais. No ensino médio, 44,0%.",
     "Onde travou: de 2019 a 2025 a nota SAEB padronizada (aprendizado) de Campinas caiu nas três etapas e tirou 0,21 ponto do IDEB dos anos finais; a aprovação (fluxo) quase não mudou (95,8% para 95,9%). No 9º ano, a média de matemática foi de 263,3 para 255,4 na escala SAEB, e a de português de 263,5 para 258,4. O Brasil subiu no mesmo período, puxado pela aprovação (anos finais e ensino médio).",
     "Estatística: entre as escolas, a aprovação já está perto do teto (97,0% das escolas de anos iniciais e 73,1% das de anos finais aprovam 95% ou mais). Sozinha, a nota acompanha 93% da diferença de IDEB entre escolas de anos finais, e a aprovação 28%. De 2019 a 2025, a correlação entre a variação do IDEB e a variação da nota foi 0,93 nos anos finais, contra 0,26 com a variação da aprovação.",

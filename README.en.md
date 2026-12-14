@@ -1,4 +1,4 @@
-# Campinas municipal schools lost 0.35 IDEB points through test scores between 2019 and 2025
+# Campinas municipal schools in grades 1 to 5 lost, on average, 0.35 IDEB points through test scores between 2019 and 2025
 
 [Português](README.md) | English
 
@@ -20,11 +20,11 @@ The 2025 level gap in grades 1 to 5 is 1.0 point (6.8 state, 5.8 municipal), but
 
 ## The city as a whole
 
-The public network IDEB in 2025 was below 2019 in all three stages: 6.4 against 6.5 in grades 1 to 5, 5.0 against 5.2 in grades 6 to 9 and 4.3 against 4.4 in high school. In grades 6 to 9 the pass rate went from 95.8% to 95.9% and the test score took 0.21 points off. Only 17 of 117 public schools in grades 6 to 9 (14.5%) had reached the 2021 target by 2025; INEP set no targets after 2021, so using the 2021 target for 2025 is my choice.
+The IDEB of Campinas public schools in 2025 was below 2019 in grades 1 to 5 (6.4 against 6.5) and in grades 6 to 9 (5.0 against 5.2), and equal in high school (4.4 against 4.4). In grades 6 to 9 the pass rate went from 95.8% to 95.9% and the test score took 0.21 points off. Only 17 of 117 public schools in grades 6 to 9 (14.5%) had reached the 2021 target by 2025; INEP set no targets after 2021, so using the 2021 target for 2025 is my choice.
 
 ## Limits
 
-Means are per school, not weighted by enrollment, which is why the grades 6 to 9 per-school loss (0.15) is smaller than the network figure (0.21). Schools without enough SAEB participation have no IDEB that year and drop out. A change in which students took the test also moves the score, and the spreadsheets cannot separate that. Municipal schools are few, so their intervals are wide. 2021 had relaxed pass rules during the pandemic, so the main comparison is 2019 against 2025.
+Means are per school, not weighted by enrollment. In grades 6 to 9 the per-school loss (0.15, 106 schools with IDEB in both 2019 and 2025) is smaller than the network figure (0.21). The two numbers use different groups: the per-school mean keeps only schools with IDEB in both years, and the network figure is INEP's for the whole city. One likely explanation is that the network figure gives more weight to large schools, but without enrollment per school I could not test it. Schools without enough SAEB participation have no IDEB that year and drop out. A change in which students took the test also moves the score, and the spreadsheets cannot separate that. Municipal schools are few, so their intervals are wide. 2021 had relaxed pass rules during the pandemic, so the main comparison is 2019 against 2025.
 
 ## Decisions I made
 
